@@ -86,3 +86,5 @@ Ultima sessione: [2026-11-04_13-08-47_icone-tcs.md](2026-11-04_13-08-47_icone-tc
 Ultima diagnosi editoriale del 2026-11-29. [Diagnosi delle pubblicazioni del 28 e 29 novembre](2026-11-29_12-47-33_diagnosi-pubblicazioni.md).
 
 Aggiornamento del 2026-11-29. [Approfondimento delle pubblicazioni del 28 e 29 novembre](2026-11-29_12-53-14_approfondimento-pubblicazioni.md).
+
+Verifica successiva del 2026-11-29. [Verifica delle fonti e dei limiti del task](2026-11-29_13-01-19_verifica-fonti-e-limiti.md).

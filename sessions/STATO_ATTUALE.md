@@ -231,3 +231,5 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ### Approfondimento della diagnosi del 28 e 29 novembre
 
 2026-11-29T12:56:06+01:00 (Europe/Rome). [Approfondimento delle pubblicazioni del 28 e 29 novembre](2026-11-29_12-53-14_approfondimento-pubblicazioni.md). La scrittura del file arriva dopo ricerca e deduplicazione, senza un limite operativo alle letture. Il controllo giornaliero segnala ma non recupera. Il tipo e la soglia del limite del 29 e il motivo tecnico del 28 restano non verificati.
+
+2026-11-29T13:03:40+01:00 (Europe/Rome). [Verifica delle fonti e dei limiti del task](2026-11-29_13-01-19_verifica-fonti-e-limiti.md). Il 28 i due aggiornamenti puntavano a formalizzazioni distribuite su repository separati. Il motivo tecnico dell’arresto resta aperto. Lo storico del prompt conferma che il progetto ha ampliato le letture senza impostare una quota di chiamate.
