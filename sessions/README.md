@@ -92,3 +92,5 @@ Verifica successiva del 2026-11-29. [Verifica delle fonti e dei limiti del task]
 Revisione locale del prompt editoriale. [Affidabilità del task editoriale](2026-11-29_13-14-54_affidabilita-task-editoriale.md).
 
 Indice dei duplicati e obiettivo editoriale. [Registro](2026-11-29_13-28-19_indice-e-obiettivo-editoriale.md).
+
+Deploy dell’indice e recupero del 28 e 29 novembre. [Registro](2026-11-29_13-37-35_deploy-e-recupero-briefing.md).

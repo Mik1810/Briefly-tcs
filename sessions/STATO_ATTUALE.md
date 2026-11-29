@@ -241,3 +241,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Indice locale verificato
 
 2026-11-29T13:31:59+01:00 (Europe/Rome). [Registro](2026-11-29_13-28-19_indice-e-obiettivo-editoriale.md). Codex può intervenire direttamente. Il prompt locale punta a 2–3 risultati e può scendere a 1 in caso di necessità. L’indice statico è stato verificato su fixture e su 23 briefing pubblicati. Il deploy e l’attivazione del prompt sul task sono pendenti.
+
+## Indice in produzione e briefing recuperati
+
+2026-11-29T13:43:03+01:00 (Europe/Rome). [Registro](2026-11-29_13-37-35_deploy-e-recupero-briefing.md). Main remoto a f5aa826 e posts a 90b8bb7. I due briefing sono online. L’indice contiene 40 risultati e termina al 29 novembre. Il task programmato usa ancora il prompt precedente.
