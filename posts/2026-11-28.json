@@ -1,0 +1,68 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-11-28",
+  "title": "Unbounded gaps between almost primes and a diameter bound for induced forests",
+  "summary": "Two Lean formalizations added to Formal Conjectures on November 27 concern logarithmically normalized gaps and a bound combining the Havel–Hakimi residue with graph diameter.",
+  "results": [
+    {
+      "title": "Gaps between integers with at most two prime factors exceed every logarithmic multiple infinitely often",
+      "summary": "An Erdős–Rankin construction gives arbitrarily large logarithmically normalized gaps in the sequence of integers with at most two prime factors, counted with multiplicity.",
+      "publication": "announcement",
+      "formalization": "formalized",
+      "aiUse": "Bruce Lee reports that GPT-6.2 Sol found the argument in a Codex run. Claude helped match the formal statement, port the proof, check the build and axioms, and document the result.",
+      "body": "Let $u_k$ enumerate the positive integers with at most two prime factors, counted with multiplicity. The formalization linked by the November 27 update to Formal Conjectures establishes\n$$\\limsup_{k\\to\\infty}\\frac{u_{k+1}-u_k}{\\log(k+1)}=+\\infty.$$\nThe result is about exceptional gaps. For every fixed multiple of the logarithmic scale, there are arbitrarily late consecutive terms whose gap exceeds it. It does not give an asymptotic formula for typical gaps.\n\nThe construction is in the Erdős–Rankin tradition of creating a long empty interval by congruences. Here ordinary compositeness is insufficient: semiprimes and prime squares are still in the sequence. The construction uses the Chinese remainder theorem to arrange for each member of an interval to have a proper divisor with two prime factors counted with multiplicity. That forces each member of the interval to have at least three. Keeping the starting point sufficiently small relative to the interval length is what turns the construction into a bound on normalized gaps.\n\nThe integration note describes three stages. An averaging argument using smooth-number estimates chooses residue classes for small primes. Larger primes are treated in bands, with a second-moment argument controlling the positions that survive. Squares of reserve primes are then used to cover the remaining positions. The note also points to an earlier argument posted on the problem forum using the Green–Tao theorem on linear equations in primes. The integration attributes a different proof to this formalization.\n\nThe cited pull request links the pinned Lean source and reports that the Palomar comparison checked it against the formal statement using the standard Lean axioms listed there. The November 27 news is the integration of that proof reference into the catalogue. The proof outline and verification status here follow the contributors’ documentation.",
+      "sources": [
+        {
+          "title": "feat(ErdosProblems/1139): mark as solved with a formal proof",
+          "authors": [
+            "Bruce Lee"
+          ],
+          "year": 2026,
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8263",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "Erdős 1139 Lean proof source",
+          "authors": [
+            "Bruce Lee"
+          ],
+          "year": 2026,
+          "url": "https://github.com/BruceLoveLee000/erdos-lean-proofs/blob/80247e42e2e54148667da9bd5cfe6ff62e633569/ErdosProofs/Erdos1139/Main.lean",
+          "kind": "web-page",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "The Havel–Hakimi residue and diameter bound the largest induced forest",
+      "summary": "A Lean formalization of DeLaViña’s Conjecture 61 gives an additive diameter term in the lower bound on the size of an induced forest.",
+      "publication": "announcement",
+      "formalization": "formalized",
+      "aiUse": "The cited pull request does not attribute the mathematical argument or its formalization to an AI tool.",
+      "body": "For a nontrivial finite connected simple graph $G$, let $R(G)$ be its Havel–Hakimi residue, the number of zeros remaining when degree-sequence reductions have removed all positive entries. Let $f(G)$ be the maximum number of vertices in an induced forest of $G$. The Lean statement linked by Formal Conjectures on November 27 proves DeLaViña’s 2004 Conjecture 61:\n$$f(G)\\ge R(G)+\\left\\lceil\\frac{\\operatorname{diam}(G)}{3}\\right\\rceil.$$\n\nThe residue already lower-bounds the independence number. An independent set is also an induced forest, so the classical residue bound supplies a starting point. The conjecture strengthens it by an amount determined by the diameter. The proof does this without demanding that the additional vertices stay independent. It builds a forest of stars, allowing extra vertices to attach as leaves.\n\nThe proof first develops a residue bound for induced matchings. If $A$ and $B$ are the two sides of such a matching, one of the graphs obtained by deleting an entire side has an independent set of size at least $R(G)$. The argument uses monotonicity of the residue under deletion of a positive-degree maximum-degree vertex and extends the classical residue inequality. Next, a diametral shortest path supplies a matching by taking one edge in every three steps. The path is geodesic, which forces endpoints chosen on each side to be far enough apart that a vertex in the independent set cannot be adjacent to two added endpoints. Combining the independent set from the better deletion with the deleted endpoints produces the required induced star forest.\n\nThe merger links a pinned Lean source and a Palomar entry. The pull-request reviewer reports checking that the formal statement matches the catalogue’s hypotheses and that the verification record uses the standard Lean axioms. This result gives a lower bound on the optimum, with the diameter term quantified for connected graphs.",
+      "sources": [
+        {
+          "title": "feat(WrittenOnTheWallII/GraphConjecture61): mark solved and link Palomar proof",
+          "authors": [
+            "Josh Hurst"
+          ],
+          "year": 2026,
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8304",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "WOWII Conjecture 61 Lean formalization",
+          "authors": [
+            "Josh Hurst"
+          ],
+          "year": 2026,
+          "url": "https://github.com/josh-hurst/wowii61-lean/tree/d50b06c4b22d077654da4d9e5a71bb7dcfb736f5",
+          "kind": "web-page",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}

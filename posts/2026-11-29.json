@@ -1,0 +1,69 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-11-29",
+  "title": "Inside the Unique Games proof and an exact additive VC dimension in three dimensions",
+  "summary": "An ECCC exposition explains the rounded code behind the October Unique Games proof. A separate Lean formalization settles the upper bound for the two-dimensional additive VC dimension of convex sets in three dimensions.",
+  "results": [
+    {
+      "title": "A rounded Hadamard code explains the inner test in the Unique Games proof",
+      "summary": "Dana Moshkovitz’s ECCC exposition explains the characteristic-two construction and the Fourier argument used to analyze its noise test.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "Moshkovitz says she used Astra to ask questions about the October proof and to generate an illustration for her exposition.",
+      "body": "Dana Moshkovitz’s exposition appeared on ECCC on November 29. It explains the proof OpenAI released in October in terms of gap Max-2Lin. Fix positive constants $\\delta$ and $\\varepsilon$, and choose a sufficiently large finite field. Given equations of the form $x_i-x_j=c_{ij}$, the hardness statement distinguishes instances with optimum at least $1-\\delta$ from those with optimum at most $\\varepsilon$. The expository contribution is a reconstruction of the reduction and the analysis of its inner code.\n\nThe outer part follows the familiar sequence from 3SAT through Max-3Lin and then, by parallel repetition, to Label Cover. The hard step is the inner test. A generalized Hadamard encoding represents a label by its linear images. A rank-one shift of the matrix index gives a natural two-query test with two possible answers. This feature was useful in work on the 2-to-2 theorem. For Unique Games, each first answer must instead determine exactly one acceptable second answer.\n\nMoshkovitz explains how a rounding map over a large field of characteristic two supplies the needed noise test. The analysis represents the table in Fourier characters and uses folded rank to measure how many independent directions remain after restricting them to the relevant subspace. When the test accepts with high probability, high folded-rank Fourier mass must be small. The surviving low-rank mass gives enough acceptance in a related 2-to-2 test to recover structure on suitable slices. The soundness analysis follows random restrictions down a recursive construction and uses a harmonic-number potential to bound the chance that an initially high rank collapses all the way to zero.\n\nThe report is an exposition of the October result. It also asks whether the rounding can be simplified, reused in another reduction, or replaced by the half-space code proposed in earlier work. Its proof explanations are valuable apart from the original release because they make explicit where the construction needs both the outer PCP and the new inner test.",
+      "sources": [
+        {
+          "title": "On The Proof of The Unique Games Conjecture",
+          "authors": [
+            "Dana Moshkovitz"
+          ],
+          "year": 2026,
+          "url": "https://eccc.weizmann.ac.il/report/2026/353/download/",
+          "kind": "preprint",
+          "venue": "ECCC TR26-353",
+          "lang": "en"
+        },
+        {
+          "title": "The Unique Games Theorem",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Convex sets in three dimensions have exact two-dimensional additive VC dimension two",
+      "summary": "The formalized upper bound rules out shattering a 3-by-3 additive grid by translations of a convex set, matching a known 2-by-2 lower bound.",
+      "publication": "announcement",
+      "formalization": "formalized",
+      "aiUse": "The contributors report a human-guided workflow using Gemini 4 Neon through Google Antigravity to develop the proof and its Lean formalization.",
+      "body": "The November 28 change to Formal Conjectures links a Lean upper bound for the two-dimensional additive VC dimension of convex sets in $\\mathbb R^3$. In this setting one places two finite sets of points in an additive grid, with entries $u+v$, and asks whether translates of a single convex set can realize every possible subset of the grid. The new result rules out shattering a $3\\times3$ grid. Together with Kenta Kitamura’s example shattering a $2\\times2$ grid, it determines the sharp bound across convex sets. The integration cites a previous upper bound of $2^{128}-1$.\n\nA necessary condition for shattering is that no grid point lie in the convex hull of the remaining points. The proof starts by showing that a coplanar $2\\times3$ additive grid violates this condition. In the remaining noncoplanar cases, a change of coordinates and a shear reduce the configuration to an explicit normal form. This reduces the number of geometric configurations that the subsequent convexity argument must handle.\n\nThe key argument compares two masks on the $3\\times3$ grid. One omits the two outer entries in the middle row. The other omits the two outer entries in the middle column. If translations of the same convex set realized both masks, each translation would force inclusions that can be transported to the other. Combining the two sets of inclusions yields a convex combination forcing a point declared absent to be present. The formalization handles the required cases by explicit convex combinations.\n\nThe companion repository also reports a polytope whose translates shatter a $2\\times3$ additive grid, which illustrates the difference between rectangular and square grids. The cited integration records the upper-bound theorem as solved and links its Lean source. It reports standard axioms and an external Palomar check. The bound here concerns this additive-grid dimension and this ambient dimension.",
+      "sources": [
+        {
+          "title": "Mark VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3 as solved",
+          "authors": [
+            "n1ghtr1der"
+          ],
+          "year": 2026,
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8446",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "Formal Proof of VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+          "authors": [
+            "n1ghtr1der"
+          ],
+          "year": 2026,
+          "url": "https://github.com/n1ghtr1der365/vcdim-convex-r3/tree/afc12be8c8e26a0de28483ed12fec85e119f46ba",
+          "kind": "web-page",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
