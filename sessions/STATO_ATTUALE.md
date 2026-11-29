@@ -245,3 +245,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Indice in produzione e briefing recuperati
 
 2026-11-29T13:43:03+01:00 (Europe/Rome). [Registro](2026-11-29_13-37-35_deploy-e-recupero-briefing.md). Main remoto a f5aa826 e posts a 90b8bb7. I due briefing sono online. L’indice contiene 40 risultati e termina al 29 novembre. Il task programmato usa ancora il prompt precedente.
+
+## Prompt aggiornato nel task quotidiano
+
+2026-11-29T13:54:56+01:00 (Europe/Rome). [Registro](2026-11-29_13-47-59_aggiornamento-task-editoriale.md). Prompt con indice in una lettura, obiettivo due o tre risultati e ripiego editoriale salvato e verificato dopo ricarica. Task attivo tutti i giorni alle 09:00 CET. Prima esecuzione con il nuovo prompt prevista il 30 novembre.
