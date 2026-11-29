@@ -223,3 +223,7 @@ Presentati 16 ulteriori concept in griglia; scelta aperta. Registro: [2026-11-04
 ## Bozzetti con .tcs — 2026-11-04T13:09:55+01:00
 
 Presentata griglia 4×4 con .tcs; scelta aperta. Registro: [2026-11-04_13-08-47_icone-tcs.md](2026-11-04_13-08-47_icone-tcs.md).
+
+## Diagnosi editoriale del 28 e 29 novembre
+
+Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubblicazioni del 28 e 29 novembre](2026-11-29_12-47-33_diagnosi-pubblicazioni.md). Il task giornaliero risulta attivo. Ultimo post online il 27. Il 28 il task ha trovato materiale e lasciato incompleti l’esame delle fonti e il JSON. Il 29 ha riferito il limite di chiamate del connettore durante il controllo dei duplicati. Per entrambe le date mancano il file sul ramo posts e la pagina pubblica.

@@ -82,3 +82,5 @@ Ultima sessione: [2026-11-04_13-05-03_bozzetti-icona.md](2026-11-04_13-05-03_boz
 Ultima sessione: [2026-11-04_13-06-32_griglia-icone.md](2026-11-04_13-06-32_griglia-icone.md) — 16 bozzetti in griglia 4×4.
 
 Ultima sessione: [2026-11-04_13-08-47_icone-tcs.md](2026-11-04_13-08-47_icone-tcs.md) — 16 concept con .tcs.
+
+Ultima diagnosi editoriale del 2026-11-29. [Diagnosi delle pubblicazioni del 28 e 29 novembre](2026-11-29_12-47-33_diagnosi-pubblicazioni.md).
