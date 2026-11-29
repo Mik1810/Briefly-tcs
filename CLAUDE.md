@@ -2,7 +2,7 @@
 
 Leggere AGENTS.md, sessions/README.md, sessions/STATO_ATTUALE.md e docs/DECISIONI.md prima di un nuovo incarico.
 
-Claude Code CLI è l'autore del codice applicativo; Codex coordina e revisiona.
+Codex può scrivere e revisionare il codice applicativo. La delega a Claude Code CLI è facoltativa.
 Lavorare in WSL. Non distribuire il sito, fare push o creare integrazioni cloud senza istruzioni dell'utente.
 
 ## Registro obbligatorio

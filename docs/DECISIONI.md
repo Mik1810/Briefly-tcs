@@ -245,3 +245,9 @@ Registro di dettaglio: sessions/2026-11-01_13-54-23_claude-publisher-pipeline.md
 - Repository: README vetrina in inglese; pull request disattivate; issue in docs/issues/ e su GitHub con gli
   stessi numeri. Documenti di coordinamento, piano iniziale, handoff, design e prove della fase prototipo rimossi
   il 2026-11-03 (recuperabili dalla storia Git fino al commit 5ee701b).
+
+## Affidabilità del briefing quotidiano — 2026-11-29
+
+- Obiettivo editoriale: due o tre risultati documentati. Un solo risultato è previsto quando è l’unico idoneo o un ulteriore approfondimento rischia di impedire la pubblicazione.
+- L’indice statico `/briefing-index.json` deriva dai briefing pubblicati già caricati dal sito e permette un controllo dei duplicati in una lettura.
+- Codex può modificare direttamente il codice applicativo. La delega a Claude Code CLI è facoltativa.

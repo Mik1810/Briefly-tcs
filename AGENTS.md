@@ -3,7 +3,7 @@
 ## Ambiente e ruoli
 
 - Lavorare tramite Ubuntu su WSL nel workspace del progetto.
-- Codex coordina, revisiona e documenta; il codice applicativo è scritto da Claude Code CLI, come richiesto dall'utente.
+- Codex può implementare, revisionare e documentare direttamente. Claude Code CLI è facoltativo.
 - Conservare la direzione grafica A e le decisioni in docs/DECISIONI.md.
 - Tutto locale per ora; nessun deployment o push implicito.
 

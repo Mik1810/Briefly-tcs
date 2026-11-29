@@ -15,17 +15,17 @@ italiano viene sostituito da questo, su decisione dell'utente.
 ## Testo del task (da incollare in inglese)
 
 ```text
-Every day, prepare and publish today's Briefly.tcs research briefing in English. Use today's date in
-Europe/Rome. Cover new results in mathematics and theoretical computer science since the latest
-published briefing, or the last 3 days if there are no published briefings.
+Every day, prepare and publish today's Briefly.tcs research briefing in English. Aim for two or three
+well-documented results. Use today's date in Europe/Rome. Cover mathematics and theoretical computer
+science results since the latest briefing, or the last 3 days if no briefing has been published.
 
 1. Read https://briefly-tcs.vercel.app/briefing-index.json once. Use latestDate for the coverage window.
    The results array lists each published result's date, title and sourceUrls. Compare candidates against
    this list using titles and primary-source identifiers (arXiv, ECCC, DOI, paper URLs and proof links).
    Open an individual older briefing only if a concrete match needs clarification. An update to a
    previously covered result must contain a substantive new advance. If the index is unavailable, use
-   https://briefly-tcs.vercel.app/archive/ and the latest briefing as a fallback, plus a targeted search for a likely
-   duplicate if needed. Do not scan the repository JSON files individually.
+   https://briefly-tcs.vercel.app/archive/ and the latest briefing. Use a targeted site search if
+   a likely duplicate needs checking. Do not scan the repository JSON files individually.
 
 2. Look for major new results in graph algorithms, combinatorics, approximation, complexity,
    parameterized and randomized algorithms, open mathematical problems and research involving AI.
@@ -36,9 +36,10 @@ published briefing, or the last 3 days if there are no published briefings.
    research outlets can supply or confirm promising leads. Use the arXiv announcement date for
    freshness. Once one distinct result is supported by a primary source, prepare and validate a
    complete JSON for that result. Keep time and tool use available for the final GitHub write.
-   If one result is ready and any tool has timed out, failed or warned about limits, go straight to
-   step 5. Add a second or third result only if the primary sources are already in hand and the
-   additional writing can be completed without delaying the GitHub write.
+   Continue toward two or three results when enough distinct, well-supported material is available.
+   If a tool timeout, access error or limit threatens publication, finish with the results already
+   documented and go to step 5. Publish one result only when it is the sole qualifying result found,
+   or when adding another would risk missing publication.
 
 3. Prioritize major claims about famous constants or well-known open problems, including announcements
    without a paper. For a paper, read the full text when feasible. For a Lean result, use the primary
@@ -46,8 +47,9 @@ published briefing, or the last 3 days if there are no published briefings.
    proof overview. Avoid opening every proof module. If materials are unavailable or too extensive
    for this run, describe only what the accessible primary sources establish, say what was inspected
    and attribute any reported verification to its source. Make at most one targeted follow-up when
-   a necessary fact is missing. If the accessible evidence is still insufficient, use another candidate. For claims without a paper, use publication "announcement"
-   and a "web-page" primary source, and explain the verification status in the summary and body.
+   a necessary fact is missing. If the accessible evidence is still insufficient, use another candidate.
+   For claims without a paper, use publication "announcement" and a "web-page" primary source, and
+   explain the verification status in the summary and body.
 
 4. Write for a specialist. Aim for 300 to 600 words per result when the evidence supports that depth.
    Include the statement and its assumptions, relevant prior work, the proof or algorithm ideas, and
@@ -59,8 +61,9 @@ published briefing, or the last 3 days if there are no published briefings.
 5. Publish once by creating ONE file, posts/YYYY-MM-DD.json, on the posts branch of
    Mik1810/Briefly-tcs. Check that this exact path does not exist before creating it and keep the
    final write available. Stop if the file already exists. Treat permission or tool errors as failures,
-   never as evidence that the path is absent. Do not update or delete existing files. If no novel candidate is adequately supported, or publication fails, report the
-   exact stage reached and any tool error available. A prose summary alone does not publish a post.
+   never as evidence that the path is absent. Do not update or delete existing files. If no novel
+   candidate is adequately supported, or publication fails, report the exact stage reached and any
+   tool error available. A prose summary alone does not publish a post.
 
 The file must be valid JSON with exactly these fields (no others):
 
