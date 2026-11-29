@@ -88,3 +88,5 @@ Ultima diagnosi editoriale del 2026-11-29. [Diagnosi delle pubblicazioni del 28 
 Aggiornamento del 2026-11-29. [Approfondimento delle pubblicazioni del 28 e 29 novembre](2026-11-29_12-53-14_approfondimento-pubblicazioni.md).
 
 Verifica successiva del 2026-11-29. [Verifica delle fonti e dei limiti del task](2026-11-29_13-01-19_verifica-fonti-e-limiti.md).
+
+Revisione locale del prompt editoriale. [Affidabilità del task editoriale](2026-11-29_13-14-54_affidabilita-task-editoriale.md).

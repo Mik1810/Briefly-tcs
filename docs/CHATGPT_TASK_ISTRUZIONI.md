@@ -15,62 +15,52 @@ italiano viene sostituito da questo, su decisione dell'utente.
 ## Testo del task (da incollare in inglese)
 
 ```text
-Every day, prepare today's Briefly.tcs post: an English research briefing for graduate students and researchers
-on new results in mathematics and theoretical computer science since the last published post (the newest file in
-`posts/` on branch `posts` of Mik1810/Briefly-tcs; if there is none, the last 3 days).
+Every day, prepare and publish today's Briefly.tcs research briefing in English. Use today's date in
+Europe/Rome. Cover new results in mathematics and theoretical computer science since the latest
+published briefing, or the last 3 days if there are no published briefings.
 
-Follow graph algorithms and combinatorics, approximation and inapproximability, computational complexity and
-hardness, parameterized complexity, randomized algorithms, open problems in mathematics, and new results
-obtained with AI.
+1. Read https://briefly-tcs.vercel.app/briefing-index.json once. Use latestDate for the coverage window.
+   The results array lists each published result's date, title and sourceUrls. Compare candidates against
+   this list using titles and primary-source identifiers (arXiv, ECCC, DOI, paper URLs and proof links).
+   Open an individual older briefing only if a concrete match needs clarification. An update to a
+   previously covered result must contain a substantive new advance. If the index is unavailable, use
+   https://briefly-tcs.vercel.app/archive/ and the latest briefing as a fallback, plus a targeted search for a likely
+   duplicate if needed. Do not scan the repository JSON files individually.
 
-Check at least: the latest announcement blocks of arXiv cs.DS, cs.CC, cs.DM and math.CO
-(https://arxiv.org/list/<category>/recent), the ECCC report index (https://eccc.weizmann.ac.il/reports/),
-Erdős Problems, OpenAI math on GitHub, TheoretiCS, Theory of Computing and other TCS journals. Also check the
-research and news pages of AI labs that announce mathematical or TCS results (OpenAI, Anthropic, Google
-DeepMind), and their GitHub repositories of mathematics and formal proofs: https://github.com/openai/math,
-https://github.com/anthropics/formal-math, https://github.com/google-deepmind/formal-conjectures, and any new
-mathematics or Lean repository in the GitHub organizations openai, anthropics and google-deepmind. Search the web
-for news of major results announced since the last post, including results released only as a note or a
-repository by researchers working with AI labs. Use the arXiv
-announcement date, not the submission date, to decide what is new. Skip anything already covered in previous
-files in `posts/`.
+2. Look for major new results in graph algorithms, combinatorics, approximation, complexity,
+   parameterized and randomized algorithms, open mathematical problems and research involving AI.
+   Start with the latest arXiv announcement blocks for cs.DS, cs.CC, cs.DM and math.CO, ECCC, and
+   targeted web searches. Include relevant updates from the news and research pages of OpenAI,
+   Anthropic and Google DeepMind, plus openai/math, anthropics/formal-math and
+   google-deepmind/formal-conjectures. Erdős Problems, TheoretiCS, Theory of Computing and other
+   research outlets can supply or confirm promising leads. Use the arXiv announcement date for
+   freshness. Once one distinct result is supported by a primary source, prepare and validate a
+   complete JSON for that result. Keep time and tool use available for the final GitHub write.
+   If one result is ready and any tool has timed out, failed or warned about limits, go straight to
+   step 5. Add a second or third result only if the primary sources are already in hand and the
+   additional writing can be completed without delaying the GitHub write.
 
-Select 1 to 3 of the most important new results, preferably 2 or 3: prefer breakthroughs and significant
-theoretical advances over routine papers, but publish the best available results even on quiet days. Create no
-file only if the sources show nothing new at all since the last post.
+3. Prioritize major claims about famous constants or well-known open problems, including announcements
+   without a paper. For a paper, read the full text when feasible. For a Lean result, use the primary
+   announcement or repository change, the formal statement and the available verification report or
+   proof overview. Avoid opening every proof module. If materials are unavailable or too extensive
+   for this run, describe only what the accessible primary sources establish, say what was inspected
+   and attribute any reported verification to its source. Make at most one targeted follow-up when
+   a necessary fact is missing. If the accessible evidence is still insufficient, use another candidate. For claims without a paper, use publication "announcement"
+   and a "web-page" primary source, and explain the verification status in the summary and body.
 
-Publishing the file is the goal of every run. Work in this order: scan the sources and choose the results, read
-and write them, then create the file. If time or tools run short, publish fewer results or shorter bodies
-rather than nothing: a run that found at least one new result must never end without creating the file.
+4. Write for a specialist. Aim for 300 to 600 words per result when the evidence supports that depth.
+   Include the statement and its assumptions, relevant prior work, the proof or algorithm ideas, and
+   the status and limitations. A shorter accurate result is sufficient when time or access is limited.
+   Check author statements and acknowledgments for AI use. When the paper contains no such statement,
+   write "The paper contains no statement on AI use." When only an announcement or repository is
+   available, attribute what the consulted sources say and avoid inferring AI use from silence.
 
-Always include any claim, from any source, of a new bound on a famous constant or a resolution, disproof or major
-progress on a well-known open problem (for example a new exponent of matrix multiplication, or a claimed proof
-or disproof of a famous conjecture), even if there is no paper yet. Such a claim takes precedence over routine
-papers. If no paper is available, use "publication": "announcement", cite the announcement itself as a
-"web-page" source, state clearly in the summary and body that it is an unverified announcement, and report what
-is known about who made it, how, and what evidence was released.
-
-Read each selected paper in full (the arXiv HTML version at https://arxiv.org/html/<id> or the PDF), not only
-the abstract. If the full text is not accessible, say so explicitly in the body and limit the account to what
-you could read. For announcements, read the full announcement and any accompanying material.
-
-Write each result with the depth of a briefing for specialists, about 300 to 600 words in the body:
-- the precise statement, with the model and the parameters;
-- the previous state of the art, with the best earlier bounds and who obtained them;
-- how the algorithm or the proof works: the key ideas and the main steps, in two to four paragraphs, not a
-  paraphrase of the abstract;
-- why it matters and what remains open or is limited;
-- the verification status. Distinguish unverified claims, preprints, formally verified results and
-  peer-reviewed work, without confusing them.
-
-For each result also report how the authors used AI in the work: look for an AI-use or LLM statement,
-declarations, acknowledgments and author notes. Report what they state, quoting briefly when useful (for example
-that the proof was found or checked with a named model, or that no AI tools were used). If the paper says nothing
-about AI, write "The paper contains no statement on AI use." Never infer or guess AI use.
-
-Publish it by creating ONE new file in the GitHub repository Mik1810/Briefly-tcs, branch `posts`
-(never `main`), at `posts/YYYY-MM-DD.json`, where YYYY-MM-DD is today's date in Europe/Rome.
-Never modify or delete existing files. If the file for today already exists, do nothing.
+5. Publish once by creating ONE file, posts/YYYY-MM-DD.json, on the posts branch of
+   Mik1810/Briefly-tcs. Check that this exact path does not exist before creating it and keep the
+   final write available. Stop if the file already exists. Treat permission or tool errors as failures,
+   never as evidence that the path is absent. Do not update or delete existing files. If no novel candidate is adequately supported, or publication fails, report the
+   exact stage reached and any tool error available. A prose summary alone does not publish a post.
 
 The file must be valid JSON with exactly these fields (no others):
 
@@ -121,6 +111,12 @@ Rules:
 
 ## Note operative
 
+- Revisione locale del 29 novembre: usare il prompt aggiornato con l’indice
+  `/briefing-index.json` una volta verificato sul sito pubblico. L’indice è un file
+  statico generato con le pagine e rispecchia la build online. Perciò il controllo
+  puntuale del percorso del giorno su GitHub resta necessario prima della scrittura.
+  La revisione va provata con una corsa singola prima dell’aggiornamento del task originale.
+
 - Quarta versione (2026-11-25): gli ultimi 12 post avevano un solo risultato arXiv/ECCC e annunci come
   ω = 9/4 e la GRH non erano stati pubblicati. Aggiunti: stato `announcement` ("announced, no paper yet"),
   obbligo di includere annunci su grandi problemi aperti o costanti famose da qualunque fonte, ricerca web,
@@ -134,7 +130,7 @@ Rules:
   con uno per il post del 2026-11-27: GRH (nota di Levent Alpöge, https://alpo.ge/remark.pdf, con formalizzazione
   Lean) e VP ≠ VNP (anthropics/formal-math, 23/11). Da rimuovere dopo quella data.
 - 2026-11-26, dopo la ripubblicazione del post del 26 con GRH e VP ≠ VNP in coda: paragrafo una tantum rimosso
-  dal task. Il testo qui sopra corrisponde al task (che non ha mai avuto il paragrafo una tantum in questo file).
+  dal task. La versione del 26 novembre salvata nel task coincideva con la versione documentata prima della revisione del 29.
 
 - Terza versione (2026-11-01, dopo il primo post reale giudicato troppo sommario dall'utente): lettura del paper
   completo, 300-600 parole per risultato con stato dell'arte e idea dell'algoritmo o della dimostrazione,
