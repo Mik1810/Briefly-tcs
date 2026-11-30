@@ -1,0 +1,53 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-11-30",
+  "title": "Wilber’s Funnel Bound Fails and Circuit-SAT PCPs Reach Single-Logarithmic Overhead",
+  "summary": "New preprints separate a classical binary-search-tree lower bound from optimal cost and reduce constant-query PCP length for Circuit-SAT to O(n log n).",
+  "results": [
+    {
+      "title": "Wilber’s Funnel Bound Is Not Tight",
+      "summary": "A family of permutations separates optimal binary-search-tree cost from Wilber’s funnel bound by a tight logarithmic-in-logarithm factor.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use statement was found in the inspected sections; the full manuscript was not examined exhaustively.",
+      "body": "### Statement\n\nCao, Qi and Wang construct permutations of $m$ distinct keys for which the offline optimal binary search tree cost is $\\Omega(m\\log\\log m)$ although Wilber's funnel bound is $O(m)$. The separation is asymptotically maximal on permutations: the authors also derive the matching universal upper bound on the ratio from Tango trees and the comparison of Wilber's bounds by Lecomte and Weinstein.\n\n### Context and construction\n\nWilber's 1989 lower bounds were proposed as possible characterizations of optimal BST cost. Earlier separations by Chalermsook, Chuzhoy and Saranurak and by Lecomte and Weinstein had already ruled out tightness of the alternation bound. The latter authors showed that the funnel bound dominates the alternation bound up to constants and an additive linear term. The new result eliminates the remaining conjecture that the funnel bound characterizes the optimum.\n\nThe construction uses the geometric representation of search executions, with key and time as coordinates. The authors distinguish empty rectangles with increasing endpoints from those with decreasing endpoints. The former control the number of alternations in a funnel, whereas independent rectangles of the latter orientation provide a separate certificate of necessary BST work.\n\nTheir recursive composition divides the key space into strips. Each visit performs two searches, sharing its initial key with the final key of the preceding visit to that strip. This overlap allows the number of increasing rectangles per search to remain bounded while the independent decreasing-rectangle certificate grows at successive levels. A carefully chosen cyclic base sequence limits the exceptional descending visits. Finally, repeated keys are split into distinct keys to obtain a permutation while retaining the certificate.\n\n### Consequences and status\n\nThis also separates the independent rectangle bound from the funnel bound and disproves a conjecture equating the two orientations of signed Greedy up to linear additive error. It does not settle dynamic optimality of splay trees or Greedy, nor the tightness of the independent rectangle bound itself. The November 30 arXiv announcement is a preprint; the introduction, theorem statements and technical construction overview were inspected, not the complete proof. No peer review or formalization is established.",
+      "sources": [
+        {
+          "title": "Wilber’s Funnel Bound Is Not Tight",
+          "authors": [
+            "Yang Cao",
+            "Haoran Qi",
+            "Hanzhi Wang"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2611.37855v1 [cs.DS]",
+          "url": "https://arxiv.org/html/2611.37855v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Constant-query PCPs for Circuit-SAT with O(n log n) proof length",
+      "summary": "A new algebraic coding construction yields constant-query PCPs with perfect completeness and single-logarithmic proof-length overhead.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use statement was found in the inspected sections; the full manuscript was not examined exhaustively.",
+      "body": "### Statement and context\n\nGay and Jeronimo construct polynomial-time PCP verifiers for Boolean circuits of size $n$, counting gates and wires. The proof uses $O(n\\log n)$ bits, with a constant number of nonadaptive bit queries, $O(\\log n)$ random bits, perfect completeness and soundness error at most $1/2$. A satisfying assignment can be converted into a proof in deterministic polynomial time. This reduces the previously known polylogarithmic overhead to one logarithmic factor.\n\nThe challenge is to combine the useful algebra of polynomial codes with the constant rate, distance and query complexity of modern locally testable codes. Earlier transitive algebraic geometry codes of Ben-Sasson, Kaplan, Kopparty and Meir offered multiplication and symmetry, but lacked known constant-query tests. Conversely, good locally testable codes did not supply the required multiplicative structure.\n\n### Construction\n\nThe new codes are built on finite arithmetic cubical complexes with a large group of covering transformations, specifically special linear groups over finite fields of characteristic two. Local constraints use tensor products of projective Reed–Solomon codes. Two grades of the construction permit coordinatewise multiplication into the higher grade. The authors construct a section whose restriction to a distinguished group orbit is the indicator of the identity. Group translations then provide a systematic linear encoder for arbitrary data on that orbit.\n\nThe resulting group-algebra identities enable a local verifier to detect a violated algebraic constraint even if the original violation affects only one message position. This is crucial because checking an arbitrary gate directly would have very small rejection probability for an almost satisfying assignment.\n\nTo handle circuit wiring, the proof records a sequence of local permutations along an expander routing network. A tensor code encodes both the spatial and temporal coordinates. The routing history occupies $O(n\\log n)$ positions; the remaining encoding and certification steps introduce only constant-factor overhead. Thus the logarithmic factor is attributable to routing rather than repeated PCP composition.\n\n### Significance and status\n\nThe construction connects classical proof systems with the arithmetic geometry underlying recent quantum code constructions. It does not establish linear proof length for arbitrary circuits. The paper was announced on November 30; the theorem statements, coding properties and technical overview were inspected, but the complete lengthy manuscript was not read. This is a preprint without established peer review or proof-assistant formalization.",
+      "sources": [
+        {
+          "title": "Constant-Query PCPs of length O(n log n) for Circuit-SAT via Code-to-PCP Holography",
+          "authors": [
+            "William Gay",
+            "Fernando Granha Jeronimo"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2611.37771v1 [cs.CC]",
+          "url": "https://arxiv.org/html/2611.37771v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
