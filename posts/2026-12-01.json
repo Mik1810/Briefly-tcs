@@ -1,8 +1,8 @@
 {
   "format": "briefly-post/2",
   "date": "2026-12-01",
-  "title": "Almost-linear approximate counting for knapsack",
-  "summary": "A new randomized approximation scheme separates the input-size and accuracy costs of counting feasible knapsack subsets, using Fourier analysis and additive combinatorics.",
+  "title": "Almost-linear knapsack counting and quantum lattice algorithms",
+  "summary": "A randomized approximation scheme separates the input-size and accuracy costs of counting feasible knapsack subsets. Four Anthropic preprints report new lattice algorithms and reductions and document the gap between asymptotic results and current cryptographic parameters.",
   "results": [
     {
       "title": "Approximately Counting Knapsack Solutions in Almost Linear Time",
@@ -23,6 +23,76 @@
           "url": "https://arxiv.org/html/2611.41067v1",
           "kind": "preprint",
           "year": 2026,
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Quasi-polynomial quantum algorithms for structured lattice problems",
+      "summary": "Anthropic reports asymptotic quantum algorithms for several structured lattice problems, while independent reviewers find that the approach falls far short of compromising ML-KEM or ML-DSA at current parameters.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "Anthropic says an internal research Claude model discovered the results and AI models wrote the Lean 4 formalization.",
+      "body": "Anthropic released four preprints on lattice problems and lattice-based cryptography on November 30. The lead paper reports quasi-polynomial-time quantum algorithms for several problems on integral and module lattices. In the module setting, the results include dimension-linear approximations to shortest vector, shortest independent vectors and closest vector problems under restrictions on the module rank and the underlying cyclotomic ring. A separate theorem covers random instances of search Module-LWE for short secrets and errors, subject to hypotheses on the ring, the modulus and the instance distribution. These qualifications matter for interpreting the asymptotic claim.\n\nThe three companion preprints study reductions and hardness assumptions. The second extends worst-case-to-average-case reductions below the Gaussian smoothing parameter, relating approximate search SVP to SIS and, through a quantum reduction, to LWE. The third gives a converse to a standard lattice distinguishing argument and establishes a quantum equivalence between LWE and approximate SIVP in specific low-noise regimes. The fourth gives classical reductions from GapSVP to decision LWE and derives a conditional security guarantee for a version of Regev's public-key encryption with an exponentially large modulus. Those three papers address how lattice problems and cryptographic assumptions relate under specific parameter choices.\n\nAnthropic released Lean 4 proofs and statements alongside the papers. Its repository documents differences between some printed bounds and their formal counterparts, including logarithmic factors in running times. The independent Cryptography Incident Review Group assessed the impact on the standardized schemes. It concluded that at today's ML-KEM and ML-DSA parameter sets the proposed approach takes vastly more computation than existing methods, and it recommended continuing the migration to post-quantum cryptography. The papers and repository provide the source for the mathematical claims, and the CIRG statement provides the independent assessment of their practical impact.",
+      "sources": [
+        {
+          "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+          "authors": [
+            "Anthropic"
+          ],
+          "year": 2026,
+          "kind": "preprint",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP",
+          "authors": [
+            "Anthropic"
+          ],
+          "year": 2026,
+          "kind": "preprint",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates",
+          "authors": [
+            "Anthropic"
+          ],
+          "year": 2026,
+          "kind": "preprint",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus",
+          "authors": [
+            "Anthropic"
+          ],
+          "year": 2026,
+          "kind": "preprint",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "Four papers on lattices: a Lean 4 formalization",
+          "authors": [
+            "Anthropic"
+          ],
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/README.md",
+          "kind": "web-page",
+          "year": 2026,
+          "lang": "en"
+        },
+        {
+          "title": "Initial Assessment of Anthropic’s Findings on Lattice Cryptography",
+          "authors": [
+            "Cryptography Incident Review Group"
+          ],
+          "year": 2026,
+          "url": "https://cirg.org/statements/1/",
+          "kind": "web-page",
           "lang": "en"
         }
       ]
