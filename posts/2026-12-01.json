@@ -1,0 +1,31 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-01",
+  "title": "Almost-linear approximate counting for knapsack",
+  "summary": "A new randomized approximation scheme separates the input-size and accuracy costs of counting feasible knapsack subsets, using Fourier analysis and additive combinatorics.",
+  "results": [
+    {
+      "title": "Approximately Counting Knapsack Solutions in Almost Linear Time",
+      "summary": "Chen, Ma, Mao and Zhang claim an Oδ(n + ε⁻⁽¹⁺δ⁾) word-RAM algorithm for relative approximate knapsack counting, for every fixed δ > 0.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The authors credit GPT Astra Ultra with technical Fourier and probability arguments, GPT and Claude with drafting and Lean 4 verification of main results, and themselves with the overall proof strategy. No Lean artifact was inspected; the claimed verification is not independently established.",
+      "body": "### Statement\n\nFor n labeled items of integer weights between 1 and capacity T, let Z count subsets of total weight at most T. Theorem 1.1 asserts that for fixed δ > 0 and 0 < ε < 1, an estimate satisfies\n\n$$\\Pr(|\\widehat Z-Z|\\leq \\varepsilon Z)\\geq 2/3$$\n\nin time $O_\\delta(n+\\varepsilon^{-(1+\\delta)})$. The word RAM supports multiplication and integer division, with word size $\\Theta(\\log(n/\\varepsilon)+\\log(T+1))$. No feasible-density assumption is required.\n\n### Why it matters\n\nThe previous randomized bound cited by the authors is $\\widetilde O(n\\varepsilon^{-2})$ (Jin, Park and Saha). The improvement is additive: at fixed accuracy the new bound is linear, and even when accuracy increases with input size it remains linear provided $\\varepsilon^{-1}\\leq n^{1/(1+\\delta)}$. For example, taking ε = n⁻¹ᐟ² and δ = 1/2 gives a linear bound instead of the earlier guarantee of roughly quadratic time. This is a guarantee for counting, not for returning all solutions or computing the count exactly.\n\n### Approach\n\nExponential tilting reweights independent item selections to make the capacity event more accessible. Fourier threshold estimates replace direct Monte Carlo estimation for a structured core. For unrestricted weights, conservative rounding and an inverse Littlewood–Offord argument reveal a low-rank additive progression; sampling and lattice reduction locate the structure. Truncated inclusion–exclusion with sampled corrections incorporates exceptional items. Shared Fourier computations avoid rescanning the entire input for every residual capacity.\n\n### Limitations and status\n\nThe dependence on accuracy is almost, not exactly, linear; constants may depend on δ. The theorem is randomized and its complexity counts word operations rather than bit operations. The paper's AI disclosure reports Lean 4 verification, but no proof-assistant source was inspected for this briefing. The manuscript was announced in the December 1 cs.DS listing, following submission on November 30. This is a report on a preprint, not an independent proof audit.",
+      "sources": [
+        {
+          "title": "Approximately Counting Knapsack Solutions in Almost Linear Time",
+          "authors": [
+            "Lin Chen",
+            "Biyou Ma",
+            "Yuchen Mao",
+            "Guochuan Zhang"
+          ],
+          "url": "https://arxiv.org/html/2611.41067v1",
+          "kind": "preprint",
+          "year": 2026,
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
