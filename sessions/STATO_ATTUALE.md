@@ -265,3 +265,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Indice editoriale GitHub pronto in locale
 
 2026-12-01T12:38:53+01:00 (Europe/Rome). [Indice editoriale GitHub](2026-12-01_12-33-24_indice-editoriale-github.md). Generatore e job del publisher provati sull’archivio reale e su un Git locale isolato. L’indice ha 44 risultati per 27 briefing e coincide con la versione pubblica. Il workflow resta da attivare su GitHub dopo autorizzazione al rilascio.
+
+## Indice editoriale attivo su GitHub
+
+2026-12-01T12:43:36+01:00 (Europe/Rome). [Attivazione e verifiche](2026-12-01_12-40-55_attivazione-indice-editoriale.md). Main remoto 8ff12b4, posts remoto 90e7bbb. L’indice contiene 44 risultati ed è uguale a quello pubblico. Entrambe le prove del workflow sono riuscite e la seconda non ha creato un nuovo commit. Il deploy Vercel di main è riuscito. I due task sono già configurati per usare l’indice.

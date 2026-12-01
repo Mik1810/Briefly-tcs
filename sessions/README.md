@@ -104,3 +104,5 @@ Edizione del 1° dicembre pubblicata dal nuovo recupero delle 10:00. [Recupero d
 [Mitigazione e verifica del task editoriale](2026-12-01_12-02-58_mitigazione-task-editoriali.md) del 1° dicembre.
 
 [Indice editoriale GitHub](2026-12-01_12-33-24_indice-editoriale-github.md) preparato e provato localmente.
+
+Indice editoriale attivo su GitHub. [Attivazione e verifiche](2026-12-01_12-40-55_attivazione-indice-editoriale.md).
