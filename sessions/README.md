@@ -96,3 +96,5 @@ Indice dei duplicati e obiettivo editoriale. [Registro](2026-11-29_13-28-19_indi
 Deploy dell’indice e recupero del 28 e 29 novembre. [Registro](2026-11-29_13-37-35_deploy-e-recupero-briefing.md).
 
 Task editoriale aggiornato il 2026-11-29. [Registro](2026-11-29_13-47-59_aggiornamento-task-editoriale.md).
+
+Edizione del 1° dicembre pubblicata dal nuovo recupero delle 10:00. [Recupero del briefing e seconda corsa automatica](2026-12-01_10-52-53_recupero-briefing.md).

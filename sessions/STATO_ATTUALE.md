@@ -249,3 +249,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Prompt aggiornato nel task quotidiano
 
 2026-11-29T13:54:56+01:00 (Europe/Rome). [Registro](2026-11-29_13-47-59_aggiornamento-task-editoriale.md). Prompt con indice in una lettura, obiettivo due o tre risultati e ripiego editoriale salvato e verificato dopo ricarica. Task attivo tutti i giorni alle 09:00 CET. Prima esecuzione con il nuovo prompt prevista il 30 novembre.
+
+## Pubblicazione e recupero quotidiani
+
+2026-12-01T11:18:07+01:00 (Europe/Rome). [Recupero del briefing e seconda corsa automatica](2026-12-01_10-52-53_recupero-briefing.md). Due attività ChatGPT attive tutti i giorni. La principale pubblica alle 09:00 e il recupero delle 10:00 controlla il ramo posts, scrivendo soltanto se manca il file del giorno. Il recupero avviato oggi da Esegui ora ha pubblicato l’edizione sul knapsack. Verificati il workflow, la pagina pubblica, la home e l’indice. Prima corsa delle 10:00 da calendario prevista il 2 dicembre.

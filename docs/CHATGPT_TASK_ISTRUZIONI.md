@@ -150,3 +150,9 @@ Rules:
 - Prima versione (finestra "previous day", nessuna fonte indicata, soglia "most significant"): due corse singole
   il 2026-11-01 senza alcun file, anche per il 29-31 ottobre, mentre il task originale aveva trovato risultati
   del 30 ottobre su arXiv ed ECCC.
+
+## Recupero quotidiano attivo dal 1° dicembre 2026
+
+Alle 09:00 di Roma parte il task editoriale. Alle 10:00 una seconda [attività ChatGPT](https://chatgpt.com/c/6b0e9e1a-b000-83ed-ac59-2a58da4f640a) controlla subito se sul ramo `posts` esiste il file del giorno. Se esiste, termina. Se manca, seleziona e verifica almeno una fonte primaria e crea il file con lo stesso formato. In caso di indice pubblico inaccessibile consulta il post precedente su GitHub e, se necessario, cerca un possibile duplicato. Un errore di accesso non dimostra l’assenza del file.
+
+L’utente ha chiesto che la pubblicazione quotidiana e il suo recupero avvengano senza un suo sollecito. Entrambe le attività usano la normale pubblicazione editoriale sul ramo `posts`. La prova del 1° dicembre è documentata nel [registro della sessione](../sessions/2026-12-01_10-52-53_recupero-briefing.md).
