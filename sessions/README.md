@@ -102,3 +102,5 @@ Edizione del 1° dicembre pubblicata dal nuovo recupero delle 10:00. [Recupero d
 [Diagnosi del DisabledError e integrazione Anthropic](2026-12-01_11-28-31_disabled-error-e-integrazione.md) nel briefing del 1° dicembre.
 
 [Mitigazione e verifica del task editoriale](2026-12-01_12-02-58_mitigazione-task-editoriali.md) del 1° dicembre.
+
+[Indice editoriale GitHub](2026-12-01_12-33-24_indice-editoriale-github.md) preparato e provato localmente.

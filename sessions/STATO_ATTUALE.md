@@ -261,3 +261,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Task editoriali con accesso da GitHub
 
 2026-12-01T12:14:57+01:00 (Europe/Rome). [Mitigazione e verifica del task editoriale](2026-12-01_12-02-58_mitigazione-task-editoriali.md). Attive le 09:00 con obiettivo 2–3 e le 10:00 con obiettivo due. Verificato con Esegui ora che il task principale riconosce via GitHub il file già pubblicato e si ferma. Prima redazione programmata con il nuovo prompt e indice storico sul ramo posts ancora da verificare e implementare rispettivamente.
+
+## Indice editoriale GitHub pronto in locale
+
+2026-12-01T12:38:53+01:00 (Europe/Rome). [Indice editoriale GitHub](2026-12-01_12-33-24_indice-editoriale-github.md). Generatore e job del publisher provati sull’archivio reale e su un Git locale isolato. L’indice ha 44 risultati per 27 briefing e coincide con la versione pubblica. Il workflow resta da attivare su GitHub dopo autorizzazione al rilascio.

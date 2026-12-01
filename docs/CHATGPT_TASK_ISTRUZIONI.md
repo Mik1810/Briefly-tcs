@@ -161,3 +161,9 @@ L’utente ha chiesto che la pubblicazione quotidiana e il suo recupero avvengan
 ## Mitigazione del DisabledError
 
 2026-12-01T12:14:57+01:00 (Europe/Rome). Il task delle 09:00 parte da GitHub e tiene pronta la prima voce verificata mentre cerca la seconda e la terza. Il recupero delle 10:00 punta a due risultati. Vercel è facoltativo per i controlli storici. Finché manca l’indice sul ramo GitHub, si consulta il post precedente e si approfondiscono gli eventuali duplicati con un controllo mirato. [Prova e registro](../sessions/2026-12-01_12-02-58_mitigazione-task-editoriali.md).
+
+## Indice editoriale su GitHub
+
+La modifica locale aggiunge al publisher un aggiornamento di `posts/briefing-index.json` sul ramo `posts` dopo una pubblicazione o ripubblicazione riuscita. Il file contiene l’ultima data, i titoli dei risultati e gli URL delle fonti. I task possono leggerlo tramite GitHub.
+
+Per attivarlo dopo autorizzazione al rilascio, portare prima il generatore e il publisher aggiornato su `main`. Copiare poi la versione del workflow su `posts` e avviare una normale esecuzione manuale di Publish posts, senza modalità dry-run o data di ripubblicazione. Verificare che il job di aggiornamento crei l’indice su GitHub e che un secondo avvio con lo stesso archivio lasci il commit invariato.

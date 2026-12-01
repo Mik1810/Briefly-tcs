@@ -16,7 +16,7 @@ const republish = args.find((arg) => arg.startsWith('--republish='))?.slice('--r
 const dir = args.find((arg) => !arg.startsWith('--')) ?? 'posts';
 
 const files = readdirSync(dir)
-  .filter((name) => name.endsWith('.json'))
+  .filter((name) => name.endsWith('.json') && name !== 'briefing-index.json')
   .map((name) => ({ path: join(dir, name), text: readFileSync(join(dir, name), 'utf8') }));
 
 let report: Awaited<ReturnType<typeof publishPosts>>;

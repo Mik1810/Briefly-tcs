@@ -18,7 +18,9 @@ name: Publish posts
 on:
   push:
     branches: [posts]
-    paths: ['posts/**.json']
+    paths:
+      - 'posts/**.json'
+      - '!posts/briefing-index.json'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -107,3 +109,47 @@ jobs:
           owner='${{ github.repository_owner }}'
           body=$(printf '@%s The publish workflow failed, so new posts may not be online.\n\nRun: %s\n\n```\n%s\n```\n\nOpened automatically by the "Publish posts" workflow.' "$owner" "$RUN_URL" "$errors")
           gh issue create -R "${{ github.repository }}" --title "Publish failed ($(TZ=Europe/Rome date +%F), run ${{ github.run_id }})" --body "$body" --assignee "$owner"
+
+  update-editorial-index:
+    needs: publish
+    if: ${{ !inputs.dry_run }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout index generator (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+          persist-credentials: false
+
+      - name: Checkout posts
+        uses: actions/checkout@v4
+        with:
+          ref: posts
+          path: content
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.nvmrc
+
+      - name: Refresh the GitHub editorial index
+        run: |
+          git -C content config user.name "github-actions[bot]"
+          git -C content config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git -C content fetch --depth=1 origin posts
+            git -C content switch --detach FETCH_HEAD
+            node app/scripts/generate-briefing-index.ts content/posts
+            git -C content add -- posts/briefing-index.json
+            if git -C content diff --cached --quiet; then
+              exit 0
+            fi
+            git -C content commit -m "Update editorial briefing index"
+            if git -C content push origin HEAD:refs/heads/posts; then
+              exit 0
+            fi
+          done
+          exit 1
