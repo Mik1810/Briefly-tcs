@@ -253,3 +253,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Pubblicazione e recupero quotidiani
 
 2026-12-01T11:18:07+01:00 (Europe/Rome). [Recupero del briefing e seconda corsa automatica](2026-12-01_10-52-53_recupero-briefing.md). Due attività ChatGPT attive tutti i giorni. La principale pubblica alle 09:00 e il recupero delle 10:00 controlla il ramo posts, scrivendo soltanto se manca il file del giorno. Il recupero avviato oggi da Esegui ora ha pubblicato l’edizione sul knapsack. Verificati il workflow, la pagina pubblica, la home e l’indice. Prima corsa delle 10:00 da calendario prevista il 2 dicembre.
+
+## Integrazione del briefing del 1° dicembre
+
+2026-12-01T11:31:54+01:00 (Europe/Rome). [Diagnosi del DisabledError e integrazione Anthropic](2026-12-01_11-28-31_disabled-error-e-integrazione.md). Ripubblicazione riuscita. Il briefing ha ora due risultati. Gli endpoint rispondono in HTTP 200 anche con user agent ChatGPT. Il DisabledError è compatibile con un problema di recupero URL nella corsa ChatGPT. La causa interna rimane aperta.

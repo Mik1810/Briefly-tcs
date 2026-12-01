@@ -98,3 +98,5 @@ Deploy dell’indice e recupero del 28 e 29 novembre. [Registro](2026-11-29_13-3
 Task editoriale aggiornato il 2026-11-29. [Registro](2026-11-29_13-47-59_aggiornamento-task-editoriale.md).
 
 Edizione del 1° dicembre pubblicata dal nuovo recupero delle 10:00. [Recupero del briefing e seconda corsa automatica](2026-12-01_10-52-53_recupero-briefing.md).
+
+[Diagnosi del DisabledError e integrazione Anthropic](2026-12-01_11-28-31_disabled-error-e-integrazione.md) nel briefing del 1° dicembre.
