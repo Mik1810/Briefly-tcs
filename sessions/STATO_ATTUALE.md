@@ -257,3 +257,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Integrazione del briefing del 1° dicembre
 
 2026-12-01T11:31:54+01:00 (Europe/Rome). [Diagnosi del DisabledError e integrazione Anthropic](2026-12-01_11-28-31_disabled-error-e-integrazione.md). Ripubblicazione riuscita. Il briefing ha ora due risultati. Gli endpoint rispondono in HTTP 200 anche con user agent ChatGPT. Il DisabledError è compatibile con un problema di recupero URL nella corsa ChatGPT. La causa interna rimane aperta.
+
+## Task editoriali con accesso da GitHub
+
+2026-12-01T12:14:57+01:00 (Europe/Rome). [Mitigazione e verifica del task editoriale](2026-12-01_12-02-58_mitigazione-task-editoriali.md). Attive le 09:00 con obiettivo 2–3 e le 10:00 con obiettivo due. Verificato con Esegui ora che il task principale riconosce via GitHub il file già pubblicato e si ferma. Prima redazione programmata con il nuovo prompt e indice storico sul ramo posts ancora da verificare e implementare rispettivamente.

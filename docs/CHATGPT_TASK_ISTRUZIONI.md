@@ -19,27 +19,28 @@ Every day, prepare and publish today's Briefly.tcs research briefing in English.
 well-documented results. Use today's date in Europe/Rome. Cover mathematics and theoretical computer
 science results since the latest briefing, or the last 3 days if no briefing has been published.
 
-1. Read https://briefly-tcs.vercel.app/briefing-index.json once. Use latestDate for the coverage window.
-   The results array lists each published result's date, title and sourceUrls. Compare candidates against
-   this list using titles and primary-source identifiers (arXiv, ECCC, DOI, paper URLs and proof links).
-   Open an individual older briefing only if a concrete match needs clarification. An update to a
-   previously covered result must contain a substantive new advance. If the index is unavailable, use
-   https://briefly-tcs.vercel.app/archive/ and the latest briefing. Use a targeted site search if
-   a likely duplicate needs checking. Do not scan the repository JSON files individually.
+1. Start with the connected GitHub app. List the posts/ directory on the posts branch of
+   Mik1810/Briefly-tcs. Use a complete listing to establish whether today's file exists and to find
+   the latest preceding date. If today's file exists, stop. A permission, tool or listing error
+   does not establish absence. Read the latest preceding post to compare titles and primary-source
+   identifiers. If posts/briefing-index.json exists on that branch, use it for historical checks.
+   Until then, the public briefing-index.json is optional for historical checks. If any index
+   returns DisabledError or cannot be opened, skip it and proceed using GitHub. For a concrete
+   possible older duplicate, do a single targeted lookup. Never scan every archived post.
 
-2. Look for major new results in graph algorithms, combinatorics, approximation, complexity,
+2. Seek significant new results in graph algorithms, combinatorics, approximation, complexity,
    parameterized and randomized algorithms, open mathematical problems and research involving AI.
-   Start with the latest arXiv announcement blocks for cs.DS, cs.CC, cs.DM and math.CO, ECCC, and
-   targeted web searches. Include relevant updates from the news and research pages of OpenAI,
-   Anthropic and Google DeepMind, plus openai/math, anthropics/formal-math and
-   google-deepmind/formal-conjectures. Erdős Problems, TheoretiCS, Theory of Computing and other
-   research outlets can supply or confirm promising leads. Use the arXiv announcement date for
-   freshness. Once one distinct result is supported by a primary source, prepare and validate a
-   complete JSON for that result. Keep time and tool use available for the final GitHub write.
-   Continue toward two or three results when enough distinct, well-supported material is available.
-   If a tool timeout, access error or limit threatens publication, finish with the results already
-   documented and go to step 5. Publish one result only when it is the sole qualifying result found,
-   or when adding another would risk missing publication.
+   Start with the newest dated announcements in arXiv cs.DS, cs.CC, cs.DM and math.CO, and ECCC.
+   As soon as one novel candidate has accessible primary evidence, prepare and validate its
+   complete result and a publishable one-result JSON. Keep that JSON ready while pursuing the
+   second and third results. Reserve the final GitHub write. If a candidate appears only in
+   press coverage, make one targeted search for the paper, authors' announcement or official
+   repository. If primary evidence remains inaccessible, switch to another candidate immediately.
+   Consider research announcements and releases from OpenAI, Anthropic and Google DeepMind,
+   including openai/math, anthropics/formal-math and google-deepmind/formal-conjectures. Erdős
+   Problems, TheoretiCS and Theory of Computing can also supply leads. Use the arXiv announcement
+   date for freshness. Aim for two or three supported results. If time, source access or tool
+   limits threaten publication, finish with the verified results already in the JSON.
 
 3. Prioritize major claims about famous constants or well-known open problems, including announcements
    without a paper. For a paper, read the full text when feasible. For a Lean result, use the primary
@@ -153,6 +154,10 @@ Rules:
 
 ## Recupero quotidiano attivo dal 1° dicembre 2026
 
-Alle 09:00 di Roma parte il task editoriale. Alle 10:00 una seconda [attività ChatGPT](https://chatgpt.com/c/6b0e9e1a-b000-83ed-ac59-2a58da4f640a) controlla subito se sul ramo `posts` esiste il file del giorno. Se esiste, termina. Se manca, seleziona e verifica almeno una fonte primaria e crea il file con lo stesso formato. In caso di indice pubblico inaccessibile consulta il post precedente su GitHub e, se necessario, cerca un possibile duplicato. Un errore di accesso non dimostra l’assenza del file.
+Alle 09:00 di Roma parte il task editoriale. Alle 10:00 una seconda [attività ChatGPT](https://chatgpt.com/c/6b0e9e1a-b000-83ed-ac59-2a58da4f640a) controlla subito se sul ramo `posts` esiste il file del giorno. Se esiste, termina. Se manca, punta a due risultati e pubblica con un solo risultato se il secondo resta da verificare. Confronta i candidati con il post precedente su GitHub e verifica un eventuale duplicato storico con una ricerca mirata. L’indice pubblico è facoltativo. Un errore di accesso non dimostra l’assenza del file.
 
 L’utente ha chiesto che la pubblicazione quotidiana e il suo recupero avvengano senza un suo sollecito. Entrambe le attività usano la normale pubblicazione editoriale sul ramo `posts`. La prova del 1° dicembre è documentata nel [registro della sessione](../sessions/2026-12-01_10-52-53_recupero-briefing.md).
+
+## Mitigazione del DisabledError
+
+2026-12-01T12:14:57+01:00 (Europe/Rome). Il task delle 09:00 parte da GitHub e tiene pronta la prima voce verificata mentre cerca la seconda e la terza. Il recupero delle 10:00 punta a due risultati. Vercel è facoltativo per i controlli storici. Finché manca l’indice sul ramo GitHub, si consulta il post precedente e si approfondiscono gli eventuali duplicati con un controllo mirato. [Prova e registro](../sessions/2026-12-01_12-02-58_mitigazione-task-editoriali.md).

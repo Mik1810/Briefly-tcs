@@ -1,0 +1,9 @@
+# Mitigazione degli errori del task editoriale
+
+Apertura 2026-12-01T12:02:58+01:00 (Europe/Rome). Autore Codex. L’utente approva la mitigazione: avvio da GitHub, redazione incrementale, prova in sola lettura e recupero mirato a due risultati. Main pulito al commit 78bca1cb0620409f77d64a530a116c4a8c765b35. Letti checkpoint, indice e ultimo registro.
+
+## Esiti e chiusura
+
+- 2026-12-01T12:14:57+01:00 Istruzioni aggiornate nel documento locale e nelle due attività ChatGPT. Le 09:00 partono dalla directory GitHub e assemblano un JSON appena il primo risultato è sostenuto da una fonte primaria, con obiettivo 2–3. Le 10:00 puntano a due e possono pubblicarne uno quando il secondo non è verificato in tempo. Entrambe possono saltare l’indice pubblico e cambiano candidato se una ricerca mirata non trova una fonte primaria. Accertati i due orari dopo il salvataggio. Alcune azioni browser hanno restituito timeout con clic comunque avvenuto. Verificato lo stato dei moduli prima di proseguire.
+- Prova del task principale con Esegui ora: nella [chat della corsa](https://chatgpt.com/c/6ac94ce8-68f4-83eb-a4b8-9c5a7a26394c) risulta la lettura del ramo posts con il connettore GitHub e l’arresto al file del 1° dicembre già esistente. Verificato separatamente che HEAD remoto di posts è ancora 549cca1 e che il JSON ha i due risultati pubblicati. In lettura da WSL verificati l’assenza del file del 2 dicembre e il recupero dei titoli e delle fonti dal post precedente. La nuova redazione su un giorno scoperto resta da verificare in una corsa schedulata.
+- L’indice storico GitHub resta un passaggio successivo. Oggi il controllo dei duplicati si appoggia al post precedente, all’indice pubblico quando accessibile e a una ricerca mirata quando serve. Nessuna delega, push, deploy o servizio locale. Versionati documentazione e registri.
