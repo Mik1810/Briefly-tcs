@@ -50,6 +50,12 @@ offline le pagine già visitate senza mai mostrare briefing vecchi quando c'è r
 - Errore di prova, non del worker: dopo il riavvio dell'anteprima sulla stessa porta il pannello non raggiungeva
   più il server (Failed to fetch) e il worker serviva correttamente la copia offline; risolto con la porta 4330.
 
+### Commit e push
+
+- Push bloccato dal classificatore dei permessi (push senza istruzione esplicita, CLAUDE.md). Commit locale
+  9a0f472; main avanti di 4 rispetto a origin/main (3 commit di registri Codex non ancora inviati + questo).
+  Push e deploy in attesa del consenso dell'utente.
+
 ### Limiti
 
 - Installazione non provata su dispositivi reali (iPhone Safari/Chrome, Chrome Android, desktop): il pannello non
