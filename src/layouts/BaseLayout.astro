@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader, { type Section } from '../components/SiteHeader.tsx';
 import { getSite } from '../lib/content/repository.ts';
+import { SERVICE_WORKER_SCRIPT } from '../lib/service-worker.ts';
 
 interface Props {
   title: string;
@@ -28,6 +29,10 @@ const hasDemo = site.briefings.some((briefing) => briefing.demo);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#20201e" />
+    <meta name="apple-mobile-web-app-title" content="Briefly.tcs" />
+    <script is:inline set:html={SERVICE_WORKER_SCRIPT} />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>

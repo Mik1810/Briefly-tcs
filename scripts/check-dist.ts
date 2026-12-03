@@ -1,7 +1,7 @@
 // Controlli sull'output generato in dist/, eseguiti da `npm run build` dopo astro build.
 // Verifica ciò che il lettore riceverebbe: bozze assenti, metadati presenti, link interni validi,
-// nessuna risorsa remota né JavaScript nelle pagine, a parte lo script facoltativo delle azioni dei risultati
-// negli articoli. Stampa anche le misure delle risorse.
+// nessuna risorsa remota né JavaScript nelle pagine, a parte la registrazione del service worker e lo script
+// facoltativo delle azioni dei risultati negli articoli; manifest e icone dell'app. Stampa anche le misure.
 // Uscita con codice 1 al primo insieme di errori. Con Supabase le bozze non arrivano alla build (RLS):
 // resta il controllo del marcatore.
 
@@ -12,6 +12,7 @@ import { gzipSync } from 'node:zlib';
 
 import { loadValidatedContent, resultAnchor } from '../src/lib/content/repository.ts';
 import { RESULT_ACTIONS_SCRIPT } from '../src/lib/result-actions.ts';
+import { SERVICE_WORKER_SCRIPT } from '../src/lib/service-worker.ts';
 import { formatDate } from '../src/lib/dates.ts';
 
 // Cartella da controllare: argomento facoltativo (scripts/build.ts passa dist-staging), altrimenti dist/.
@@ -150,11 +151,18 @@ for (const file of htmlFiles) {
   if (!/<title>[^<]+<\/title>/.test(html)) fail(`${name}: manca <title>`);
   const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1 !== 1) fail(`${name}: ${h1} elementi h1 invece di 1`);
-  // Unico script ammesso: le azioni dei risultati nelle pagine articolo (src/lib/result-actions.ts), inline e identico.
+  // Script ammessi, inline e identici: registrazione del service worker (ogni pagina, src/lib/service-worker.ts)
+  // e azioni dei risultati (solo pagine articolo, src/lib/result-actions.ts).
+  let registrations = 0;
   for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    const allowed = name.startsWith('briefing/') && script[1]!.trim() === '' && script[2] === RESULT_ACTIONS_SCRIPT;
-    if (!allowed) fail(`${name}: contiene uno <script> non ammesso`);
+    const plain = script[1]!.trim() === '';
+    if (plain && script[2] === SERVICE_WORKER_SCRIPT) registrations++;
+    else if (!(plain && name.startsWith('briefing/') && script[2] === RESULT_ACTIONS_SCRIPT)) {
+      fail(`${name}: contiene uno <script> non ammesso`);
+    }
   }
+  if (registrations !== 1) fail(`${name}: ${registrations} registrazioni del service worker invece di 1`);
+  if (!html.includes('<link rel="manifest" href="/manifest.webmanifest">')) fail(`${name}: manca il link al manifest`);
   if (/<(link|script|img|iframe|source)\b[^>]*\s(href|src)="(https?:)?\/\//i.test(html)) {
     fail(`${name}: carica una risorsa remota`);
   }
@@ -188,7 +196,44 @@ for (const [file, text] of textFiles) {
   }
 }
 
-// 5. Misure. Non sono soglie: servono al report e al confronto con il budget del piano.
+// 5. App installabile: manifest valido con icone esistenti delle misure dichiarate, service worker presente.
+const manifestPath = join(DIST, 'manifest.webmanifest');
+if (!existsSync(manifestPath)) fail('manifest.webmanifest mancante');
+else {
+  try {
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
+      name?: string;
+      start_url?: string;
+      display?: string;
+      icons?: { src: string; sizes: string; purpose?: string }[];
+    };
+    if (!manifest.name || manifest.start_url !== '/' || manifest.display !== 'standalone') {
+      fail('manifest.webmanifest: servono name, start_url "/" e display "standalone"');
+    }
+    const icons = manifest.icons ?? [];
+    for (const size of ['192x192', '512x512']) {
+      if (!icons.some((icon) => icon.sizes === size && (icon.purpose ?? 'any').includes('any'))) {
+        fail(`manifest.webmanifest: manca un'icona ${size} "any"`);
+      }
+    }
+    for (const icon of icons) {
+      const path = join(DIST, icon.src);
+      if (!existsSync(path)) {
+        fail(`manifest.webmanifest: icona ${icon.src} mancante`);
+        continue;
+      }
+      // Dimensioni dichiarate = dimensioni reali (intestazione PNG: larghezza e altezza ai byte 16-23).
+      const header = readFileSync(path).subarray(16, 24);
+      const actual = `${header.readUInt32BE(0)}x${header.readUInt32BE(4)}`;
+      if (actual !== icon.sizes) fail(`manifest.webmanifest: ${icon.src} è ${actual}, dichiarata ${icon.sizes}`);
+    }
+  } catch (error) {
+    fail(`manifest.webmanifest non leggibile (${error instanceof Error ? error.message : String(error)})`);
+  }
+}
+if (!existsSync(join(DIST, 'sw.js'))) fail('sw.js mancante');
+
+// 6. Misure. Non sono soglie: servono al report e al confronto con il budget del piano.
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} kB`;
 const sizeOf = (paths: string[]) => paths.reduce((sum, p) => sum + statSync(p).size, 0);
 const gzipOf = (paths: string[]) => paths.reduce((sum, p) => sum + gzipSync(readFileSync(p)).length, 0);
@@ -208,7 +253,7 @@ for (const pathname of ['/', '/archive/', ...published.map((b) => `/briefing/${b
   console.log(`  ${pageWeight(pathname)}`);
 }
 console.log(`  Font KaTeX: ${woff2.length} woff2 per ${kb(sizeOf(woff2))}; totale con woff/ttf di ripiego ${kb(sizeOf(fonts))}`);
-console.log(`  File JS in dist (non collegati da alcuna pagina): ${js.length ? js.map((f) => `${rel(f)} ${kb(sizeOf([f]))}`).join(', ') : 'nessuno'}`);
+console.log(`  File JS in dist (sw.js è il service worker, gli altri non sono collegati da alcuna pagina): ${js.length ? js.map((f) => `${rel(f)} ${kb(sizeOf([f]))}`).join(', ') : 'nessuno'}`);
 console.log(`  Totale dist: ${kb(sizeOf(files))} in ${files.length} file`);
 
 if (problems.length > 0) {

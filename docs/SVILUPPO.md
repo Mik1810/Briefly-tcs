@@ -54,6 +54,11 @@ npm run build:fixture  # build offline dalle fixture demo
   il cui messaggio contiene `[skip ci]`, poi Run workflow con `republish_date=YYYY-MM-DD`. La RPC
   `republish_briefing` sostituisce il briefing in una transazione, senza accedere a Supabase. Gli id dei
   risultati già pubblicati (ancore `#result-…`) restano invariati.
+- App installabile (2026-12-03): `public/manifest.webmanifest` (standalone, icone 192/512 e maskable 512 generate
+  da `favicon.svg`) e service worker `public/sw.js`, registrato da ogni pagina con lo script inline di
+  `src/lib/service-worker.ts`. Pagine sempre dalla rete con copia offline (max 60), `/_astro/` dalla cache,
+  pagina "You are offline" per le pagine mai aperte. Per svuotare le cache dei visitatori cambiare `VERSION`
+  in `sw.js`. `check-dist` verifica manifest, icone, `sw.js` e l'unica registrazione per pagina.
 - La CLI Supabase da questa rete non raggiunge il database (pooler Postgres in timeout); le modifiche di schema nel
   cloud passano dal SQL Editor del pannello.
 
