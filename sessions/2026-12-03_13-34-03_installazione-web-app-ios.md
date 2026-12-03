@@ -12,3 +12,7 @@ Autore Codex. Richiesta dell’utente: capire come rendere il sito installabile 
 ## Chiusura
 
 2026-12-03T13:34:03+01:00 (Europe/Rome). Consegnato il percorso di installazione e proposta una configurazione minima con manifest e icone da 192 e 512 px. Prossimo passo, se richiesto: implementazione e prova su un iPhone reale e su Chrome Android. Nessuna delega, modifica applicativa, build, prova su iPhone, modifica ai servizi, push o deploy. Commit locale dei soli registri.
+
+## Integrazione su Chrome per iOS
+
+2026-12-03T13:34:31+01:00 (Europe/Rome). L’utente specifica che vuole supportare anche Chrome per iPhone. La [guida Chrome per iOS](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DiOS&hl=it-) conferma Condividi → Aggiungi a schermata Home → Aggiungi. WebKit documenta l’uso di display standalone anche per app aggiunte da browser di terze parti. La prova di accensione dal collegamento su Chrome per iOS è ancora da effettuare. Nessuna modifica applicativa, servizio, delega, push o deploy.

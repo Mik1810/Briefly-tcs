@@ -273,3 +273,5 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Installazione come app web
 
 2026-12-03T13:34:03+01:00 (Europe/Rome). [Verifica dell’installabilità](2026-12-03_13-34-03_installazione-web-app-ios.md). Icona Apple collegata nel layout e disponibile sul sito pubblico. Su iOS 26 Safari può già aggiungere il sito alla Home come app web. Manifest, icone aggiuntive e prova su dispositivo restano proposti.
+
+2026-12-03T13:34:31+01:00 (Europe/Rome). [Integrazione Chrome per iOS](2026-12-03_13-34-03_installazione-web-app-ios.md#integrazione-su-chrome-per-ios). Google documenta l’aggiunta dalla condivisione di Chrome. Prova fisica di installazione e apertura ancora pendente.

@@ -108,3 +108,5 @@ Edizione del 1° dicembre pubblicata dal nuovo recupero delle 10:00. [Recupero d
 Indice editoriale attivo su GitHub. [Attivazione e verifiche](2026-12-01_12-40-55_attivazione-indice-editoriale.md).
 
 Verifica del 3 dicembre. [Installazione di Briefly.tcs su iPhone](2026-12-03_13-34-03_installazione-web-app-ios.md) — procedura Safari, icona pubblica verificata e piano per il manifest.
+
+Il [registro sull’installazione](2026-12-03_13-34-03_installazione-web-app-ios.md#integrazione-su-chrome-per-ios) comprende anche Chrome per iPhone.
