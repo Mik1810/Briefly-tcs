@@ -269,3 +269,7 @@ Aggiornamento del 2026-11-29T12:51:25+01:00 (Europe/Rome). [Diagnosi delle pubbl
 ## Indice editoriale attivo su GitHub
 
 2026-12-01T12:43:36+01:00 (Europe/Rome). [Attivazione e verifiche](2026-12-01_12-40-55_attivazione-indice-editoriale.md). Main remoto 8ff12b4, posts remoto 90e7bbb. L’indice contiene 44 risultati ed è uguale a quello pubblico. Entrambe le prove del workflow sono riuscite e la seconda non ha creato un nuovo commit. Il deploy Vercel di main è riuscito. I due task sono già configurati per usare l’indice.
+
+## Installazione come app web
+
+2026-12-03T13:34:03+01:00 (Europe/Rome). [Verifica dell’installabilità](2026-12-03_13-34-03_installazione-web-app-ios.md). Icona Apple collegata nel layout e disponibile sul sito pubblico. Su iOS 26 Safari può già aggiungere il sito alla Home come app web. Manifest, icone aggiuntive e prova su dispositivo restano proposti.
