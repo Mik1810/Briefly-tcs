@@ -55,6 +55,19 @@ offline le pagine già visitate senza mai mostrare briefing vecchi quando c'è r
 - Push bloccato dal classificatore dei permessi (push senza istruzione esplicita, CLAUDE.md). Commit locale
   9a0f472; main avanti di 4 rispetto a origin/main (3 commit di registri Codex non ancora inviati + questo).
   Push e deploy in attesa del consenso dell'utente.
+- Consenso dell'utente: "Sì, fai il push". 16:47:00 push di main (5d03b7f, insieme ai 3 commit di registri
+  Codex); main allineato a origin/main.
+- Verificato online dalle 16:47:47: manifest.webmanifest 200 application/manifest+json, sw.js 200
+  application/javascript, icone 200 image/png, tutti con cache-control max-age=0, must-revalidate; home con un
+  link al manifest e una registrazione; /briefing/2026-11-26/ 200. Nel pannello: worker "activated" con scope
+  https://briefly-tcs.vercel.app/ e cache briefly-pages-v1.
+
+## Chiusura
+
+Stato finale: app installabile e worker online. Test: 52/52, check-dist pulito, prove locali di offline e
+freschezza, verifica online. Servizi: nessuno attivo (anteprime fermate). File non versionato: .claude/launch.json.
+Residui: prova di installazione su iPhone (Safari e Chrome), Android e desktop da parte dell'utente; indice e
+checkpoint delle sessioni lasciati a Codex.
 
 ### Limiti
 
