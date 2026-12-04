@@ -1,0 +1,73 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-04",
+  "title": "Set Cover Conjecture Refuted, Width Inapproximability, and Stronger Randomized Query Lower Bounds",
+  "summary": "Three new preprints report a refutation of the bounded-width Set Cover Conjecture, arbitrary constant-factor hardness for graph width parameters, and progress on randomized graph evasiveness.",
+  "results": [
+    {
+      "title": "Refuting the Set Cover Conjecture via Decision Sparsification",
+      "summary": "A new decision sparsification technique yields deterministic subexponential algorithms for bounded-width Set Cover, refuting the conjecture of Cygan and coauthors.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "The authors designed the high-level approach and developed sparsification with GPT Astra Ultra, attributing technical details to that model; GPT and Claude assisted drafting and Lean 4 verification of the main results.",
+      "body": "### Statement\n\nLet $n$ denote the universe size, $k$ the maximum cardinality of a set, and $I$ the input. Chen, Mao and Zhang report deterministic time $2^{o(n)}\\operatorname{poly}(|I|)$ for $k=o(\\log n)$, including every fixed $k$. For fixed width their sharper bound is $2^{O_k(n(\\log\\log n)^2/\\sqrt{\\log n})}\\operatorname{poly}(|I|)$. They also obtain a one-sided-error randomized algorithm with exponent $(0.999993+o(1))n$ for $k\\leq0.0169\\log n$.\n\n### Technique and implications\n\nThe usual subset dynamic program takes exponential time in the universe size. The Set Cover Conjecture proposed that no uniform constant saving in this exponent was possible across all fixed widths. The authors instead impose a consistent tie-breaking order on optimal covers. A subcollection of the canonical optimum must itself be canonical for its union, since otherwise replacing it would improve the original solution. Dynamic programming on small unions consequently identifies compatible collections of sets. These become hyperedges in an auxiliary hypergraph, where the desired cover forms a clique.\n\nBranching on low-degree vertices partitions the search into short candidate lists. For any fixed positive $\\varepsilon$, the resulting family has at most $2^{\\varepsilon n}$ subinstances, each containing only linearly many sets. A recent sparse 3-SAT algorithm then supplies the fixed-width subexponential bound. The stronger bounds employ algebraic interpolation of polynomials encoding ownership of universe elements.\n\nThe result also extends to budgeted Set Partitioning. The logarithmic-width version of the conjecture remains unresolved: the reported improvement covers only a small coefficient of logarithmic width.\n\n### Status\n\nThis is a preprint announced December 4. The abstract, theorem overview, technique summary and AI declaration were inspected, rather than the complete technical proof. The authors report Lean 4 verification of their main results; no independent audit or peer review is established here.",
+      "sources": [
+        {
+          "title": "Refuting the Set Cover Conjecture via Decision Sparsification",
+          "authors": [
+            "Lin Chen",
+            "Yuchen Mao",
+            "Guochuan Zhang"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.05587v1 [cs.DS]",
+          "url": "https://arxiv.org/html/2612.05587v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Constant-Factor Hardness of Treewidth and Related Parameters",
+      "summary": "A deterministic reduction establishes NP-hardness of approximating treewidth and numerous related graph parameters within any fixed constant factor, even on cubic bipartite graphs.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "Bonnet reports that GPT-6.2 Astra confirmed that extending the Uniform Sparsest Cut reduction to width parameters required comparatively less additional effort.",
+      "body": "### Gap theorem\n\nFor every fixed $r>1$, Bonnet reports NP-hardness of distinguishing simple cubic bipartite graphs satisfying $\\max\\{\\operatorname{td}(G),\\operatorname{cutw}(G)\\}\\leq k$ from graphs satisfying $\\operatorname{tw}(G)>rk$. Earlier arbitrary-constant hardness results for treewidth and pathwidth relied on the Small Set Expansion Hypothesis, notably the work of Wu, Austrin, Pitassi and Liu. Under P versus NP alone, Bonnet had established only a small multiplicative gap for treewidth.\n\n### Reduction\n\nThe starting point is the recent OpenAI hardness theorem for Uniform Sparsest Cut. The reduction takes a Cartesian power of a reweighted hard instance. In the completeness case, splitting one coordinate at a time gives a hierarchical partition with geometrically decreasing crossing weights. In the soundness case, expansion survives the Cartesian product. Vertex replacement by bounded-degree expander gadgets produces an unweighted cubic bipartite graph while preserving the necessary gap.\n\nA depth-first ordering of the partition leaves bounds cutwidth: edges crossing any prefix can be charged to splits along a single root-to-leaf path. An elimination forest is obtained by deleting endpoints of crossing edges at each split and recursively treating the two sides. Conversely, a small tree decomposition supplies a balanced separator, which would contradict the soundness expansion bound because each separator vertex has only three incident edges.\n\nThe same construction yields hardness for pathwidth, treedepth, branchwidth, carving-width, Minimum Bisection and Minimum Linear Arrangement. Bounded degree also converts large cuts into large induced matchings, giving gaps for several algebraic and combinatorial width measures, including rank-width and mim-width.\n\n### Status\n\nAnnounced December 4 as an arXiv preprint. The theorem, reduction overview, final gap argument and AI disclosure were inspected. The result relies on the cited recent Uniform Sparsest Cut theorem; neither that dependency nor the complete reduction was independently audited.",
+      "sources": [
+        {
+          "title": "Constant-Factor Hardness of Treewidth and Related Parameters",
+          "authors": [
+            "Édouard Bonnet"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.04558v1 [cs.CC]",
+          "url": "https://arxiv.org/html/2612.04558v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "An Ω(n⁷⁄⁵) Randomized Query Lower Bound for Monotone Graph Properties",
+      "summary": "A new universal adjacency-query lower bound improves the longstanding exponent for nontrivial monotone graph properties from 4/3 to 7/5.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The author reports developing the proofs through two months of discussions with GPT-6 Astra, GPT-6.1 Sol and GPT-6.2 Sol and Astra, which also assisted manuscript preparation.",
+      "body": "### Statement and context\n\nFor any nonconstant monotone isomorphism-invariant property $f$ of simple undirected graphs on $n$ vertices, Sun proves $R_{1/3}(f)=\\Omega(n^{7/5})$ in the adjacency-query model. The same lower bound follows for worst-input expected zero-error query complexity by truncating a Las Vegas algorithm and applying Markov's inequality.\n\nThe randomized Aanderaa–Karp–Rosenberg conjecture predicts a quadratic lower bound. Hajnal's earlier general bounded-error bound was $\\Omega(n^{4/3})$; Chakrabarti and Khot obtained an additional logarithmic factor in the zero-error setting.\n\n### Proof architecture\n\nThe argument first treats bipartite properties invariant under permutations within each vertex class, with comparable class sizes. It combines degree control with packing of certificates. A transition between positive and negative block matrices exposes a low-degree row or column and a small set of entries sufficient to restore acceptance. The positive certificate and a corresponding dual certificate are used in a probabilistic packing argument, strengthening the lower bound on the number of adjacency queries.\n\nTo transfer the result to ordinary graphs, partition vertices into two nearly equal classes. Fix one class as a clique and the other as an independent set, leaving cross edges unspecified. If the restricted property is nonconstant, the bipartite theorem applies directly. Otherwise a positive witness for the original property or its dual is supported on at most half the vertices, and the paper derives a stronger lower bound of order $n^{3/2}$ in this case.\n\nThe exponent $7/5$ is a substantial improvement but does not settle randomized evasiveness. The paper also states a bound for unequal bipartite class sizes without supplying its proof.\n\n### Status\n\nThe introduction, theorem statements, transfer argument and AI disclosure of this December 4 arXiv announcement were inspected; the complete certificate-packing proof was not audited. This remains a preprint.",
+      "sources": [
+        {
+          "title": "An Ω(n^{7/5}) Randomized Query Lower Bound for Monotone Graph Properties",
+          "authors": [
+            "Xiaoming Sun"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.06110v1 [cs.CC]",
+          "url": "https://arxiv.org/html/2612.06110v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
