@@ -1,0 +1,51 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-05",
+  "title": "Non-Commutative Circuit Lower Bounds and Nearly Optimal Low-Degree Hitting Sets",
+  "summary": "Two recent ECCC technical reports give exponential lower bounds for non-commutative arithmetic circuits and sharpen explicit hitting-set generators for low-degree polynomials over F₂.",
+  "results": [
+    {
+      "title": "Exponential Lower Bounds for Non-Commutative Circuits",
+      "summary": "Ran Raz reports explicit non-commutative polynomials, as well as determinant and permanent, requiring exponential-size non-commutative arithmetic circuits over every field.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "Raz states that all proofs are by the author; ChatGPT 6.2 Astra assisted only with writing, minor calculations, and proofreading.",
+      "body": "### Statement\n\nRan Raz proves an exponential lower bound for non-commutative arithmetic circuits. More precisely, the report gives an explicit degree-n polynomial in n non-commuting variables such that every non-commutative circuit computing it has size at least 2 raised to Ω(n), over every field. The same asymptotic lower bound is claimed for the non-commutative determinant and permanent of an n by n matrix.\n\nThis is a particularly strong kind of circuit lower bound: it is exponential, explicit, and field-independent, but it concerns the non-commutative model, where multiplication order matters. Thus it does not directly settle corresponding lower-bound questions for ordinary commutative arithmetic circuits.\n\n### Further consequence\n\nUsing a reduction cited as Raz26, the report extends the conclusion to arithmetic circuits evaluated over free non-commutative rings. In that setting, any circuit that computes the determinant, the permanent, or the induced polynomial function using ring addition and multiplication has size at least 2 raised to Ω(n).\n\nThe report attributes the method to techniques from recent OpenAI work on arithmetic circuit complexity. The public ECCC abstract does not provide enough detail to reconstruct the proof architecture or its dependence on those earlier techniques; this briefing therefore does not infer a finer proof strategy than the author states.\n\n### Status\n\nThis is ECCC Technical Report TR26-359, posted on December 3, 2026. ECCC posting is a technical-report publication, not evidence of peer review. The title, abstract, stated consequences, date, and AI-use declaration were inspected. The complete proof has not been independently audited.",
+      "sources": [
+        {
+          "title": "Exponential Lower Bounds for Non-Commutative Circuits",
+          "authors": [
+            "Ran Raz"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-359",
+          "url": "https://eccc.weizmann.ac.il/report/2026/359/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Nearly Optimal High-Density Hitting Sets for Low-Degree Polynomials",
+      "summary": "Cohen and Yankovitz construct explicit high-density hitting-set generators with a near-optimal seed length for degree-d polynomials over F₂.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page.",
+      "body": "### Statement\n\nGil Cohen and Tal Yankovitz construct an explicit hitting-set generator for nonzero n-variate polynomials of degree at most d over F₂. Their main construction has seed length d log n plus (2 + oε(1)) log(1/ε) plus O(d log d), and hits every such polynomial with density at least (1 − ε)2 raised to −d.\n\nThe coefficient of d log n is optimal, and the coefficient of log(1/ε) approaches the optimal value two. This substantially improves the seed lengths obtained from earlier pseudorandom-generator-based constructions in the constant-ε regime.\n\n### Construction idea\n\nThe paper first observes that the classical powering construction applied to small-bias sets already provides a simple generator with twice the leading seed-length expression. The improvement is obtained by an expander walk whose vertices encode tuples of small-bias vectors. The first construction chooses which walk vectors to sum; a final XOR with a small-bias sample yields the stated generator.\n\nThe report also distinguishes coefficient-wise near-optimality from optimality of the whole expression. When ε equals n raised to −d, its leading terms total about 3d log n, whereas the authors prove an optimum of about 2d log n in the regime 1 much smaller than d much smaller than n/log n. Taking the XOR of two samples from the powering construction achieves that latter bound.\n\n### Scope and status\n\nThis is ECCC Technical Report TR26-357, posted on December 1, 2026. It is an explicit construction over F₂ and does not by itself establish the analogous optimum over arbitrary fields or all parameter regimes. The report page’s abstract and construction summary were inspected; its complete proofs and lower bounds were not independently audited.",
+      "sources": [
+        {
+          "title": "Nearly Optimal High-Density Hitting Sets for Low-Degree Polynomials",
+          "authors": [
+            "Gil Cohen",
+            "Tal Yankovitz"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-357",
+          "url": "https://eccc.weizmann.ac.il/report/2026/357/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
