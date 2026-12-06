@@ -1,0 +1,52 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-06",
+  "title": "A claimed disproof of the smooth four-dimensional Poincaré conjecture",
+  "summary": "OpenAI released six manuscripts proposing exotic smooth structures on the four-sphere, together with a reported Lean formalization of the central counterexample. Independent mathematical validation remains necessary.",
+  "results": [
+    {
+      "title": "Exotic four-spheres and the smooth Poincaré conjecture",
+      "summary": "OpenAI claims that the standard topological four-sphere admits infinitely many inequivalent smooth structures.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "OpenAI states that the manuscripts and supporting proof artifacts were produced by an unnamed internal model.",
+      "body": "OpenAI's December 4 release, merged into its public repository on December 5 UTC, claims a negative solution to the smooth four-dimensional Poincaré conjecture. The central assertion is the existence of a smooth manifold homeomorphic to $S^4$ but not diffeomorphic to the standard smooth sphere. This is distinct from the topological four-dimensional Poincaré theorem established by Michael Freedman: the issue is the differentiable structure, not the underlying topological space.\n\nThe repository describes two approaches. The first uses Khovanov-theoretic invariants of four-manifolds. In the proposed examples, multiple parallel tori yield independent elements of a rational skein lasagna module. The authors use a representation-theoretic description of annular Khovanov theory to preserve independence under gluing. The claimed obstruction implies that neither the one-handles nor the three-handles can all be eliminated from a handle decomposition. This would distinguish the examples from the standard sphere, which has a decomposition with only a zero-handle and a four-handle.\n\nThe second approach uses nonabelian monopole counts. A companion manuscript claims that the resulting rational invariant behaves polynomially under repeated connected sums, allowing a nonzero computation to distinguish infinitely many smooth structures. Another manuscript claims an example with exact Yamabe invariant $-8\\sqrt{2}\\pi$, in contrast to the positive invariant of the standard sphere. The repository's formalization overview describes a separate argument using torus fillings and a monopole count to obstruct a diffeomorphism directly, without calculating the Yamabe invariant.\n\n**Status and limitations.** Six preprints and accompanying Lean materials have been released. The repository explicitly reports a formalization of the central negation, not necessarily every consequence in the six manuscripts. The comparator statement inspected here is a challenge specification containing a placeholder, not itself a completed proof. This briefing inspected the release commit, manuscript summaries, repository AI disclosure, formalization overview and comparator statement; the full manuscripts and underlying proof modules were not examined. Neither the formal proof nor its correspondence to the intended mathematical statement has been independently validated for this briefing. The claims should therefore be treated as provisional.",
+      "sources": [
+        {
+          "title": "Mathematics manuscript collection",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/14ea6cac63e09eabec378c78c21b8c106640cc33/CONTENTS.md#family-381",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "Exotic four-spheres and the smooth Poincaré conjecture",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/lean/docs/381.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "Readme",
+          "authors": [
+            "OpenAI"
+          ],
+          "url": "https://github.com/openai/math/blob/main/README.md",
+          "kind": "web-page"
+        },
+        {
+          "title": "SmoothPoincare.lean",
+          "authors": [],
+          "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.lean",
+          "kind": "web-page"
+        }
+      ]
+    }
+  ]
+}
