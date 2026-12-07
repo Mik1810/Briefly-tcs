@@ -1,0 +1,73 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-07",
+  "title": "Optimal set packing approximation, quadratic rectangular rank and explicit Hadwiger bounds",
+  "summary": "Three new preprints establish matching asymptotic approximation bounds, optimal thin matrix multiplication rank and explicit linear graph-colouring constants.",
+  "results": [
+    {
+      "title": "Asymptotically optimal approximation for k-set packing and k-dimensional matching",
+      "summary": "Deterministic approximation algorithms and randomized hardness reductions match at leading constant 1/4 as k grows.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "The authors attribute the initial algorithms and hardness reduction to GPT-6.2 Astra, an independent check of the hardness argument and writing assistance to Claude Opus 5.5, and report Lean verification.",
+      "body": "For a family of n sets of cardinality at most $k$, the objective is to maximize the weight of a disjoint subfamily. Hajiaghayi and Mittal obtain deterministic approximation ratios $k/4+O(k\\log\\log k/\\log k)$ with weights and $k/4+O(\\sqrt{k})$ without weights, in time $F(k)n^7\\log^2 n$. For every fixed positive $\\varepsilon$ and sufficiently large $k$, approximating even unweighted k-dimensional matching within $k/(4+\\varepsilon)$ would imply NP is contained in BPP.\n\nThe earlier unweighted guarantee was $(k+1)/3+\\varepsilon$ (Cygan; Fürer and Yu), while Taziki and Zenklusen achieved approximately $0.4226k+O(\\log k)$ with weights. Minzer and Zheng's previous hardness coefficient was approximately $1/8$.\n\nThe algorithm enforces local consistency around small matchings through distributions whose marginals agree with a fractional solution. Rather than enumerate the relaxation, it generates constraints when local rounding fails. A quadratic potential guides commitments through successively smaller neighborhoods; an arithmetic-geometric mean estimate yields the leading quarter coefficient. The reduction sparsifies a large-alphabet binary CSP and uses finite-field encodings to control the number of hypergraph parts independently of alphabet size. Its completeness and soundness thresholds yield the matching asymptotic hardness.\n\nThe leading constant is settled under the stated randomized complexity assumption, not the exact ratio for every fixed k. The authors report formal verification in Lean. This briefing inspected the abstract, introduction, final hardness argument and acknowledgments, not the complete proof or Lean artifacts.",
+      "sources": [
+        {
+          "title": "Settling the Approximability of k-Set Packing and k-Dimensional Matching",
+          "authors": [
+            "MohammadTaghi Hajiaghayi",
+            "Danny Mittal"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.07662 [cs.DS]",
+          "url": "https://arxiv.org/html/2612.07662v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Optimal quadratic bilinear rank for thin rectangular matrix multiplication",
+      "summary": "For every fixed width exponent below approximately 0.172, rectangular matrix multiplication has quadratic bilinear rank over every field.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "The paper contains no statement on AI use.",
+      "body": "Keewoo Lee proves that multiplying an $N\\times N$ matrix by an $N\\times\\lfloor N^\\alpha\\rfloor$ matrix has bilinear rank $\\Theta_\\alpha(N^2)$ over any field whenever $0\\leq\\alpha<2/(5\\log_2 5)$. A corresponding formula is deterministically constructible over the prime subfield in polynomial bit complexity for fixed alpha.\n\nCoppersmith's 1982 construction achieved quadratic rank with a squared logarithmic overhead at the endpoint over sufficiently large fields. Lee revisits the recursive five-product Schönhage identity. Restricting both inner and column indices to prescribed Hamming weights removes unwanted higher-degree terms, so evaluation replaces interpolation. Counting only surviving products eliminates another overhead. The resulting bound is optimal in bilinear rank because a single output column already requires quadratic rank.\n\nThis is a rank result rather than a quadratic total arithmetic-time bound, and it does not change the square matrix multiplication exponent. The endpoint remains outside the new guarantee. The preprint links a Lean formalization; the theorem and technical overview were inspected, but the complete proof and formalization were not audited.",
+      "sources": [
+        {
+          "title": "Optimal Bilinear Complexity for Thin Rectangular Matrix Multiplication",
+          "authors": [
+            "Keewoo Lee"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.07975 [cs.CC]",
+          "url": "https://arxiv.org/html/2612.07975v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Explicit linear Hadwiger bounds: 200t colours and 219t list colours",
+      "summary": "Postle and Wood give explicit linear bounds for colouring and list colouring graphs excluding a complete minor.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "The authors state that Claude Opus 5.5 initially extracted a constant of 2,455,813 from the OpenAI proof; Claude, GPT-6 and the authors iteratively improved it, and the authors revised the exposition.",
+      "body": "For every graph with no $K_{t+1}$ minor, Luke Postle and David R. Wood establish chromatic number at most $200t$ and list chromatic number at most $219t$. Norin and Steiner had recently established a linear ordinary-colouring bound, with an estimated constant around $10^{100}$. OpenAI and subsequently Gu and Xu established linear list colouring without specifying a constant.\n\nThe quantitative proof refines the earlier minor-construction framework. Random palette partitioning and sampling handle small graphs. Connectivity extraction and additive deletion preserve sufficient chromatic number while reserving paths and vertices. Dense highly connected districts support rooted clique models and compatible linkages. Recursive weaving assembles models from smaller disjoint regions, assigning labels so that every pair appears together somewhere and joining equally labelled branch sets. The new assembly uses seven regions recursively and thirteen in the final unrooted step, improving quantitative control.\n\nThe result does not prove the original Hadwiger conjecture, which asks for t colours. The optimal universal list-colouring coefficient remains between 2 and 219 according to the paper. The authors report Lean verification. This account is based on the introduction, AI declaration and proof-strategy sections, not a complete audit of the manuscript or formal proof.",
+      "sources": [
+        {
+          "title": "Every K_{t+1}-Minor-Free Graph is 200t-Colourable",
+          "authors": [
+            "Luke Postle",
+            "David R. Wood"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.07294 [math.CO]",
+          "url": "https://arxiv.org/html/2612.07294v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
