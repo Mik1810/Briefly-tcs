@@ -1,0 +1,56 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-08",
+  "title": "Quadratic Bogolyubov Structure and Private Proofs for Distribution Testing",
+  "summary": "Two recent ECCC reports develop a quadratic strengthening of Bogolyubov’s lemma with quantum worst-case-to-average-case reductions, and chart algorithms and trade-offs for differentially private proofs of proximity.",
+  "results": [
+    {
+      "title": "A Quadratic Bogolyubov Theorem and Quantum Worst-Case to Average-Case Reductions",
+      "summary": "A quadratic analogue of Bogolyubov’s lemma yields a structured subset of a seven-fold sumset and uniform quantum reductions for quadratic maps.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page.",
+      "body": "### Statement\n\nDavi Castro-Silva, Alexander Golovnev, Tom Gur and Julia Wolf prove a quadratic version of a classical additive-combinatorial structural theorem. For a subset A of the vector space F₂ⁿ with density α greater than zero, they show that the three-fold sumset A + A + A contains a quadratic variety W of complexity polynomial in 1/α.\n\nThe statement preserves more structure than ordinary additive containment. For every x in W, there are seven elements of A whose sum is x and whose values under every quadratic polynomial add up to the value at x. Thus the representation simultaneously respects all quadratic observables, rather than only the ambient linear relation.\n\n### Algorithmic and complexity consequences\n\nFor fixed density, the authors give a subcubic-time quantum algorithm that constructs an implicit representation of W and finds the required correction points using only polylogarithmically many queries to membership in A.\n\nThey apply this structure to uniform quantum worst-case-to-average-case reductions for every quadratic map from F₂ⁿ to itself. In the reported reduction, a uniform quantum algorithm that computes such a map on a random input with success probability α and running time T can be converted into a uniform quantum algorithm that works with high probability on every input in time roughly T plus n raised to 5/2, with factors depending on α and polylogarithmic terms suppressed.\n\n### Scope and status\n\nThis is ECCC Technical Report TR26-360, posted December 6, 2026. The result is specialized to quadratic maps over F₂ and to quantum algorithms; it does not assert a general worst-case-to-average-case theorem for arbitrary functions or classical algorithms. The report page’s abstract, authorship, date and stated complexities were inspected. The full proof, the construction of W, and the quantum reduction have not been independently audited.",
+      "sources": [
+        {
+          "title": "A Quadratic Bogolyubov Theorem and Quantum Worst-Case to Average-Case Reductions",
+          "authors": [
+            "Davi Castro-Silva",
+            "Alexander Golovnev",
+            "Tom Gur",
+            "Julia Wolf"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-360",
+          "url": "https://eccc.weizmann.ac.il/report/2026/360/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "A Study of Private Proofs of Proximity for Distribution Properties",
+      "summary": "Canonne, Gentle, Polgar and Singh develop a framework for differentially private proofs of proximity, with new algorithms and communication–sample trade-offs.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page.",
+      "body": "### Problem setting\n\nClement Canonne, Abigail Gentle, Sam Polgar and Aditya Singh study differentially private proofs of proximity for properties of probability distributions. Such proof systems generalize proofs of proximity, where a verifier has sample access to an object and a prover helps it decide whether the object has a target property or is far from it.\n\nThe privacy requirement adds a central complication: the interaction should not reveal too much about sensitive samples, while still allowing sound verification. The authors examine this setting both for non-interactive Merlin–Arthur protocols and for interactive proof systems.\n\n### Contributions\n\nThe report describes a systematic investigation of the trade-offs among communication, sample complexity and privacy. It revisits prior protocol designs, makes links to the shuffle model of differential privacy, and distinguishes privacy protections for the verifier from protections that can also apply to an honest prover.\n\nThe authors report new, improved and more flexible algorithms in both the non-interactive and interactive settings. This broad framing matters because distribution-testing protocols can have very different costs depending on whether interaction is permitted and on where the privacy guarantee is required.\n\n### Scope and status\n\nThe ECCC abstract does not enumerate the individual distribution properties, exact sample-complexity bounds, or tight lower bounds. Accordingly, this briefing does not extrapolate a universal theorem from the reported framework. It records the paper as a new primary-source contribution to a still relatively underexplored intersection of distribution testing, interactive proofs and differential privacy.\n\nThis is ECCC Technical Report TR26-363, posted on December 7, 2026. The title, abstract, stated protocol settings and publication metadata were inspected, but the complete technical development and all claimed algorithmic bounds have not been independently audited.",
+      "sources": [
+        {
+          "title": "A Study of Private Proofs of Proximity for Distribution Properties",
+          "authors": [
+            "Clement Canonne",
+            "Abigail Gentle",
+            "Sam Polgar",
+            "Aditya Singh"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-363",
+          "url": "https://eccc.weizmann.ac.il/report/2026/363/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
