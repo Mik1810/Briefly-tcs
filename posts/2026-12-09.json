@@ -1,0 +1,53 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-09",
+  "title": "Fine-Grained P-Completeness and Private-Input Interactive Proofs",
+  "summary": "Two ECCC reports examine the cost of P-completeness at quasilinear scale and how private verifier inputs can change average-case interactive proof power.",
+  "results": [
+    {
+      "title": "Fine-Grained P-Completeness",
+      "summary": "Danil Sibgatullin and Ryan Williams formulate a fine-grained notion of P-completeness for random-access computation, with reductions that preserve time up to polylogarithmic factors.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found in the ECCC report listing and abstract inspected for this briefing.",
+      "body": "### Statement\n\nSibgatullin and Williams propose a fine-grained version of P-completeness for random-access models. Rather than asking only whether a problem is complete under conventional efficiently computable reductions, their framework requires reductions whose overhead is polylogarithmic in time and quasilinear on multitape machines. The goal is to make completeness meaningful for questions about near-linear versus truly subquadratic computation.\n\nThe report identifies several canonical complete problems for quasilinear-time RAM computation: HornSAT, alternating graph accessibility, several graph and group problems, finite bisimilarity, and high-degree subgraph. The authors’ point is conditional and methodological: these problems become common benchmarks for a proposed simulation barrier between RAMs and multitape Turing machines. In particular, they state that an O(n²−ε)-time multitape algorithm for any one of their complete problems would yield a substantially faster general simulation of RAM computation by multitape computation.\n\n### Assumptions and approach\n\nThe setup uses random-access machines and multitape machines, with the reduction bounds built into the definition of completeness. The paper establishes completeness results by giving reductions in that model and derives equivalences between selected algorithmic improvements, simulation statements, and space consequences. Its abstract also discusses a contemporaneous claimed RAM-to-multitape simulation result; this briefing reports that discussion only as the authors frame it.\n\n### Limitations\n\nThis is a technical report, not a peer-reviewed verdict on the proposed consequences. The statements here summarize the abstract and report description; no proof has been audited. Bounds, machine conventions, and the exact scope of each equivalence should be read from the full report before using them in a formal argument.",
+      "sources": [
+        {
+          "title": "Fine-Grained P-Completeness",
+          "authors": [
+            "Danil Sibgatullin",
+            "Ryan Williams"
+          ],
+          "url": "https://eccc.weizmann.ac.il/report/2026/366/",
+          "kind": "preprint",
+          "year": 2026,
+          "venue": "ECCC TR26-366",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Aligning Prover Incentives by Hiding the Problem Statement",
+      "summary": "Nathan Sheffield, Ryan Williams, and Zoe Xi study private-input interactive proofs, showing how carefully limited revelation can alter what a verifier can achieve on average-case tasks.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found in the ECCC report listing and abstract inspected for this briefing.",
+      "body": "### Statement\n\nSheffield, Williams, and Xi study an interactive-proof model in which only the verifier initially knows the input. Their central question is whether keeping the problem statement hidden can align a prover’s incentives with the verifier’s objective. According to the report abstract, carefully controlling what information is revealed can let the verifier solve average-case problems that reasonable assumptions would rule out when the input is public from the start.\n\nThe paper considers three variants, parameterized by how much the prover’s goals are misaligned with the verifier’s. This makes the result about strategic interaction as well as information flow: the verifier is not merely concealing data, but choosing an interaction that makes helpful behaviour preferable under the model’s specified incentives.\n\n### Assumptions and approach\n\nThe report works with a private-input interactive-proof setting and studies average-case problems under stated computational assumptions. It gives an exact characterization for nonuniform verifiers over every samplable distribution, while the abstract says the corresponding uniform variants are unlikely to coincide with familiar standard complexity classes. The result is therefore a complexity-theoretic analysis of a particular model, not a general claim that hiding inputs improves every proof system or protocol.\n\n### Limitations\n\nThe inspected material is the ECCC listing and abstract. It does not supply all parameter choices, definitions of misalignment, or the precise assumptions behind each separation, so those details are not expanded here. This is a preprint and no proof has been audited for this briefing. “Private input” refers to the paper’s initial-information model and should not be read as a claim of cryptographic confidentiality beyond what the full report establishes.",
+      "sources": [
+        {
+          "title": "Aligning Prover Incentives by Hiding the Problem Statement",
+          "authors": [
+            "Nathan Sheffield",
+            "Ryan Williams",
+            "Zoe Xi"
+          ],
+          "url": "https://eccc.weizmann.ac.il/report/2026/365/",
+          "kind": "preprint",
+          "year": 2026,
+          "venue": "ECCC TR26-365",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
