@@ -1,0 +1,50 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-10",
+  "title": "Kravitz set density and cube-root approximation for machine minimization",
+  "summary": "Two new preprints settle the asymptotic density of Kravitz sets and improve a two-decade-old scheduling approximation bound.",
+  "results": [
+    {
+      "title": "The maximum density of Kravitz sets tends to one quarter",
+      "summary": "Muchen Ju proves the conjectured asymptotic extremal density of 1/4 over prime fields.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The author reports using GPT-6.2 Astra for proof development and manuscript preparation.",
+      "body": "### Result\nFor an odd prime $p$, let $M(p)$ be the largest cardinality of a subset $A$ of the prime field for which $A+A-2\\cdot A$ omits a residue. Theorem 1.1 establishes $M(p)/p\\to 1/4$ along the primes. An initial interval of length $\\lfloor(p+1)/4\\rfloor$ supplies the matching lower bound. Earlier bounds cited by Ju were $2p/7$ and, in an AI-generated preprint, $5p/18$.\n\n### Proof strategy\nA circle covering argument first excludes three-term arithmetic progressions in the missing residues whenever the density exceeds one quarter. The key continuous argument iterates the doubling map while preserving disjointness and a measure inequality, eventually contradicting the expansion of a positive-length arc. Fourier analysis then supplies a nonzero almost-period for the normalized representation function counting triples with $a+b-2c=u$. If one residue is missing, its two neighbors along this almost-period have few representations. Arithmetic triangle removal eliminates these representations at a cost of fewer than the available excess-density margin. The resulting set contradicts the progression exclusion.\n\n### Status\nThe HTML manuscript's proof and disclosure were inspected. The result is asymptotic, not an exact finite-prime formula. The announcement listing links a Lean artifact, but its scope and verification were not inspected here. No independent proof audit is claimed.",
+      "sources": [
+        {
+          "title": "The maximum density of Kravitz sets tends to 1/4",
+          "authors": [
+            "Muchen Ju"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.13971 [math.CO]",
+          "url": "https://arxiv.org/html/2612.13971v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "A cube-root approximation bound for nonpreemptive machine minimization",
+      "summary": "A deterministic polynomial-time algorithm improves the logarithmic approximation exponent from one half to one third.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The author reports extensive ChatGPT assistance with algorithm and proof development, alternative approaches, counterexample searches and writing.",
+      "body": "### Result\nGiven $n$ offline jobs with release times, deadlines and processing durations, minimize the number of identical machines needed to execute every job without interruption. Sean Yaw proves a deterministic polynomial-time approximation ratio of $O((\\log n/\\log\\log n)^{1/3})$, improving the square-root bound of Chuzhoy, Guha, Khanna and Naor (FOCS 2004). A subsequent claimed constant approximation was withdrawn through an erratum.\n\n### Algorithm\nThe earlier recursive approach allocates separate machines to different decomposition levels, yielding a quadratic dependence on the optimum. Yaw instead organizes jobs by ranks obtained through sweeps of the scheduling horizon using strengthened LP feasibility tests. Jobs at different ranks can share machines. A second LP trades off peak fractional congestion against the number of partitions needed to round the schedule. The rounding procedure requires only $O(F+P)$ machines for fractional peak load $F$ and $P$ suitable partitions. For large rank counts the algorithm uses derandomized independent rounding; for smaller counts it uses the joint LP and structured rounding. Both regimes achieve the cube-root guarantee.\n\n### Status\nThe introduction, algorithm overview, final complexity analysis and AI disclosure were inspected. This is a preprint, not a constant-factor approximation or an independently audited proof.",
+      "sources": [
+        {
+          "title": "A Cube-Root Approximation Bound for Nonpreemptive Machine Minimization",
+          "authors": [
+            "Sean Yaw"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.14259 [cs.DS]",
+          "url": "https://arxiv.org/html/2612.14259v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
