@@ -1,0 +1,57 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-12",
+  "title": "Interleaved locally testable codes and an average-case Talagrand inequality",
+  "summary": "Two recent ECCC reports establish robust local testing for interleaved codes and extend Talagrand concentration through averaged certificates, with consequences for decision trees and quantum speedups.",
+  "results": [
+    {
+      "title": "Expander Extraction and Local Testing of Interleaved Codes",
+      "summary": "A black-box lifting theorem preserves robust local testability under arbitrary interleaving, provided the testing graph is sufficiently expanding.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No author AI-use disclosure was found in the ECCC report page and arXiv abstract inspected for this briefing.",
+      "body": "### Statement\n\nAthamnah, Harsha, Khanna, Putterman, Shankar, and Sudan show that interleaving preserves robust local testability under natural expansion and distance hypotheses. Given r codewords of a base code, their interleaving bundles the r symbols at each coordinate into one symbol over a larger alphabet. The main theorem says that if a high-distance code has a sufficiently robust local test whose testing graph expands suitably, then its r-wise interleaving has a robust local test as well. Crucially, the qualitative robustness guarantee does not deteriorate with r.\n\n### Approach\n\nThe proof is black-box: it begins with a robust tester for the base code rather than requiring a code-specific analysis. Its central ingredient is an expander-extraction theorem. In the formulation described by the authors, every adversarially chosen dense subgraph of an excellent expander contains a moderately expanding subgraph on a constant fraction of the vertices. Even when the ambient graph is complete, this yields the notable consequence that every constant-density graph contains an expander on a constant fraction of its vertices.\n\nThe extraction result is used on the constraint-variable incidence graph of the tester. It converts robust testability into an “oblivious” form, where the set of locations on which agreement is enforced depends on the failed-test locations, not on the word symbols. This obliviousness is then what lets the testing argument lift through interleaving.\n\n### Limitations\n\nThe result requires the base code to have high distance and the specified expansion properties; it is not an unconditional theorem for every locally testable code. The report is a preprint. This summary follows the authors’ abstract and report description, and does not claim an independent audit of the proof or of the quantitative constants.",
+      "sources": [
+        {
+          "title": "Expander Extraction and Local Testing of Interleaved Codes",
+          "authors": [
+            "Noor Athamnah",
+            "Prahladh Harsha",
+            "Sanjeev Khanna",
+            "Aaron Putterman",
+            "Ashutosh Shankar",
+            "Madhu Sudan"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-367",
+          "url": "https://eccc.weizmann.ac.il/report/2026/367/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "An Average-Case Talagrand Inequality with Applications to Quantum Speedups",
+      "summary": "Bansal, Lovett, and Sinha generalize Talagrand’s convex-distance inequality using averaged certificates and derive average-case decision-tree approximation consequences.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The authors’ abstract credits a quantitative Butterfly-lemma analogue discovered by an LLM-based research system; no separate author AI-use disclosure was found in the inspected sources.",
+      "body": "### Statement\n\nBansal, Lovett, and Sinha prove an average-case extension of Talagrand’s convex-distance inequality on the Boolean hypercube. Classical Talagrand concentration is controlled by local Euclidean certificates. Their version instead uses averaged certificates, designed for functions that may be sensitive to a coordinate at exceptional inputs but are not sensitive to it on average.\n\nOne stated application concerns bounded functions with fractional certificate complexity K. For accuracy ε and exceptional mass δ, the authors show these functions can be approximated by decision trees of depth polynomial in K, 1/ε, and log(1/δ), on all but a δ fraction of inputs. They describe this as proving a strong form of a conjecture of Aaronson and Ambainis, with consequences for quantum speedups and the BPP-versus-BQP question.\n\n### Approach\n\nThe proof extends Marton’s optimal-transport route to Talagrand’s inequality, which is based on couplings of probability distributions. The new ingredient is a coupling satisfying a global constraint. The abstract attributes the construction to a quantitative analogue of Reimer’s Butterfly lemma that was recently discovered by an LLM-based research system. Thus the paper’s mathematical contribution combines transport-based concentration with a new combinatorial coupling tool.\n\n### Limitations\n\nThe decision-tree claim is average-case: it permits a δ-fraction exceptional set. It should not be read as an exact representation theorem for every input, nor as resolving BPP versus BQP. This is a technical report/preprint; the briefing reflects the abstract and ECCC listing and does not claim to have audited its proofs or every parameter dependence.",
+      "sources": [
+        {
+          "title": "An Average-Case Talagrand Inequality with Applications to Quantum Speedups",
+          "authors": [
+            "Nikhil Bansal",
+            "Shachar Lovett",
+            "Makrand Sinha"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-368",
+          "url": "https://eccc.weizmann.ac.il/report/2026/368/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
