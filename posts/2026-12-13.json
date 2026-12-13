@@ -1,0 +1,52 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-13",
+  "title": "Twist-resilient small-bias sets and dimension-free lifting for AND-functions",
+  "summary": "Two new ECCC reports improve explicit small-bias constructions and settle a dimension-free log-rank and lifting result for AND-functions.",
+  "results": [
+    {
+      "title": "Small-Bias Sets via Twist Resilience: Optimal up to a Quasi-Polylogarithmic Factor",
+      "summary": "Gil Cohen, Itay Cohen, and tamara kaplan give an explicit n-bit ε-biased-set construction with optimal ε-dependence up to a quasi-polylogarithmic factor.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract.",
+      "body": "### Statement\n\nCohen, Cohen, and kaplan construct explicit n-bit ε-biased sets whose size has the optimal leading dependence n divided by ε², up to a quasi-polylogarithmic factor in 1/ε. Small-bias sets are distributions on Boolean strings that fool every nontrivial parity to within bias ε; explicit constructions are fundamental pseudorandom objects in derandomization, coding, and complexity theory.\n\nThe report improves the dependence on ε in the earlier breakthrough construction of Ta-Shma and its 2026 refinement by Cohen and Cohen. The authors describe the former refinement as being separated from optimal by a larger subexponential factor. Their new bound narrows that gap to an exponential of a polylogarithmic expression in log log(1/ε), while retaining the natural n/ε² scale.\n\n### Approach\n\nThe main conceptual device is a twist-resilient small-bias set. It strengthens ordinary small bias by allowing an arbitrary group character on a selected portion of the seed to participate in the test. This extra resilience permits that part of the seed to be reused during bias amplification. Reusing the randomness is the mechanism through which the construction saves seed length and hence reduces the final set size.\n\nThe paper develops the theory around this strengthened notion, gives explicit twist-resilient constructions, and proves amplification results that exploit the additional structure. The claim is not simply a new analysis of a fixed construction: the new resilience condition is designed to survive the recursive composition steps responsible for decreasing bias.\n\n### Limitations\n\nThe stated guarantee is “optimal up to a quasi-polylogarithmic factor,” not an exactly optimal construction for every parameter. The brief reflects the ECCC abstract and report page; it does not reconstruct the construction, check constants, or independently audit the proof. The result is a technical report/preprint.",
+      "sources": [
+        {
+          "title": "Small-Bias Sets via Twist Resilience: Optimal up to a Quasi-Polylogarithmic Factor",
+          "authors": [
+            "Gil Cohen",
+            "Itay Cohen",
+            "tamara kaplan"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-373",
+          "url": "https://eccc.weizmann.ac.il/report/2026/373/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Dimension-free log-rank and lifting for AND-functions",
+      "summary": "Sam McGuire proves a polylogarithmic AND-decision-tree bound in polynomial sparsity, implying dimension-free log-rank and query-to-communication lifting for AND-functions.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract.",
+      "body": "### Statement\n\nMcGuire proves a dimension-free upper bound for Boolean AND-functions: the depth of an AND-decision tree is bounded by a seventh power of the logarithm of the function’s multilinear sparsity. Here sparsity counts the nonempty monomials with nonzero coefficient in the function’s multilinear representation. The bound removes the ambient-dimension dependence from the best earlier form of this relationship.\n\nThe report resolves a conjecture of Knop, Lovett, McGuire, and Yuan from STOC 2021. It implies the log-rank conjecture for AND-functions and a corresponding query-to-communication lifting theorem without a dependence on the number of input variables. The paper also improves the upper bound on fractional monotone block sensitivity in terms of sparsity, from a fourth power of the logarithm to a square, answering a question posed by Byramji, Jha, Kayal, and Mittal.\n\n### Approach\n\nThe theorem concerns a restricted but important decision model: an AND-query asks whether all variables in a chosen subset are one. The proof links a sparse polynomial representation to a decision process that finds informative conjunctions, with the exponent-seven polylogarithmic depth bound providing enough control to transfer the statement into communication complexity. The lifting consequence says that the query complexity structure for these functions yields an analogous communication lower-bound relationship, while staying independent of the ambient dimension.\n\n### Limitations\n\nThis is not a proof of the general log-rank conjecture for arbitrary communication matrices. Both the AND-function restriction and the stated polynomial dependence on log sparsity are essential to the report’s claim. This summary follows the primary report abstract; no proof, reduction, or quantitative constant has been independently audited. The result is a preprint.",
+      "sources": [
+        {
+          "title": "Dimension-free log-rank and lifting for AND-functions",
+          "authors": [
+            "Sam McGuire"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-370",
+          "url": "https://eccc.weizmann.ac.il/report/2026/370/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
