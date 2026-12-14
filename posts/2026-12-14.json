@@ -1,0 +1,50 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-14",
+  "title": "Quadratic randomized encodings and optimal XOR lemmas",
+  "summary": "Two new ECCC reports resolve a long-standing degree-two randomized-encoding question and establish optimal XOR/direct-sum laws for information complexity.",
+  "results": [
+    {
+      "title": "Quadratic Statistical Randomized Encoding for All Functions",
+      "summary": "Benny Applebaum proves that every finite function has a degree-two, 3-local randomized encoding with negligible statistical correctness and privacy error.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The author states that human researchers developed the construction and reduced its analysis to a finite coding problem; the solution to that finite problem was subsequently found through discussions with ChatGPT Pro (Astra).",
+      "body": "### Statement\n\nApplebaum resolves a long-standing question about randomized encodings: every finite function admits a degree-two, 3-local encoding with both correctness and privacy error at most 2 raised to minus λ. Earlier work gave degree-three randomized encodings with perfect correctness and privacy, while degree two was known not to be universal under perfect privacy. The new result shows that allowing negligible statistical error makes degree two universal.\n\nThe locality is also significant. Each output coordinate depends on only three input and randomness coordinates, while the encoding is quadratic. The report further states that the construction is efficient for functions in NC¹ and several log-space classes. Assuming one-way functions in NC¹, it extends to every polynomial-time computable function with computational privacy.\n\n### Approach\n\nThe construction begins with a simple quadratic encoding whose privacy error is constant. It then amplifies privacy by iterated Reed–Muller secret sharing. The analysis uses the special form of leakage from the initial encoding, combining a finite coding-theoretic calculation with a general cubic amplification bound. This yields negligible error while preserving degree two and locality three.\n\nThe report derives several applications, including optimal-locality cryptography under standard assumptions, new completeness statements for Range Avoidance and Entropy Difference on quadratic 3-local circuits, and a non-interactive statistically private client-server MPC protocol under the stated corruption threshold. These are consequences within the exact assumptions and models set out by the paper.\n\n### Limitations\n\nPerfect degree-two privacy is still not claimed: the result permits error bounded by 2 raised to minus λ. The efficient all-polynomial-time-function extension depends on one-way functions in NC¹. This is a preprint; the summary is based on the primary abstract and does not claim an independent audit of the construction, reductions, or MPC claims.",
+      "sources": [
+        {
+          "title": "Quadratic Statistical Randomized Encoding for All Functions",
+          "authors": [
+            "Benny Applebaum"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-375",
+          "url": "https://eccc.weizmann.ac.il/report/2026/375/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Optimal XOR Lemmas for Information Complexity",
+      "summary": "Alexander A. Sherstov gives tight XOR and direct-sum characterizations for information complexity of total, partial, and distributional communication problems.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract.",
+      "body": "### Statement\n\nSherstov completely characterizes XOR lemmas for information complexity at every error between zero and one third. For a total Boolean communication problem F, the information cost of XORing n independent copies is, up to absolute constants, n times the cost of one copy with its error reduced by a factor n. The sole stated exception is the degenerate form F(x,y) = a(x) XOR b(y), for which the XOR of arbitrarily many copies has constant information complexity.\n\nFor partial functions, the answer involves a second measure, SIC: the information complexity of protocols where the two parties privately output bits whose XOR is the answer. The report gives a tight characterization as the usual information complexity of F plus n times the correspondingly lower-error SIC term. It also establishes an optimal distributional XOR lemma for every function and input distribution, accompanied by matching direct-sum theorems.\n\n### Context and approach\n\nAn XOR lemma asks whether solving the parity of many independent instances forces essentially n times the information disclosure required for one instance, while accuracy is strengthened accordingly. Earlier work either obtained the n-fold information increase without the matching error decrease or required a penalty depending on F’s input length. The new theorem removes that gap, including for XORs with no more copies than the input length.\n\nThe report attributes the proof to a new combination of information-theoretic and geometric techniques. Its result concerns information complexity, a measure of what protocols reveal, rather than directly furnishing an efficient communication protocol or a generic circuit lower bound.\n\n### Limitations\n\nThe displayed characterizations are asymptotic up to absolute constant factors, and partial functions require the additional SIC quantity rather than the total-function formula alone. This is a preprint. The briefing follows the primary abstract and does not claim to have independently checked the proof, its constants, or its downstream applications.",
+      "sources": [
+        {
+          "title": "Optimal XOR Lemmas for Information Complexity",
+          "authors": [
+            "Alexander A. Sherstov"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-376",
+          "url": "https://eccc.weizmann.ac.il/report/2026/376/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
