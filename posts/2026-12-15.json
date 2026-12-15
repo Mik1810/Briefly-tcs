@@ -1,0 +1,30 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-15",
+  "title": "Multivariate reverse hypercontractivity and robust Promise CSP hardness",
+  "summary": "A new ECCC report extends reverse hypercontractivity to multiple functions on the sphere and derives Unique Games hardness for robust approximation of several Promise CSP families.",
+  "results": [
+    {
+      "title": "Multivariate Reverse Hypercontractivity on the Sphere and Robust Hardness of Promise CSPs",
+      "summary": "Venkatesan Guruswami and Shilun Li prove a multivariate sphere inequality and use it to obtain robust Unique Games hardness for folded idempotent Boolean Promise CSPs.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract.",
+      "body": "### Statement\n\nGuruswami and Li prove a multivariate reverse hypercontractivity inequality on the unit sphere. For several bounded nonnegative functions, the inequality lower-bounds their correlated product expectation when the sampled points form an interior inductive configuration. This class includes simplex-like configurations whose pairwise inner products lie strictly between the extremal negative value and one.\n\nA geometric consequence is a multivariate density sphere-Ramsey theorem: if several measurable subsets of a high-dimensional sphere each have constant positive density, then a suitably correlated tuple lands in all of them simultaneously with probability bounded away from zero. The statement extends the authors’ two-function reverse-hypercontractivity result from RANDOM 2025 to any number of functions.\n\nThe report then applies this sphere result to approximation hardness. It constructs finite integrality-gap instances for the basic semidefinite-programming relaxation of folded idempotent Boolean Promise CSPs. Via Raghavendra’s reduction, these gaps imply Unique Games hardness of robust approximation whenever the strong predicate satisfies the stated balanced interior-inductive condition and the weak predicate is nontrivial. Applying known classifications, the authors obtain robust hardness for eight explicit Boolean predicates of arity four and five.\n\n### Approach\n\nThe proof connects high-dimensional correlated geometry to constraint satisfaction. The multivariate sphere inequality supplies the required simultaneous density guarantee; a sphere-coloring framework turns it into finite SDP gaps; and a standard reduction transfers those gaps to computational hardness under the Unique Games Conjecture. This chain is designed to establish robust, not merely gap, hardness: the target remains hard even when an algorithm is allowed an appropriately relaxed satisfaction threshold.\n\n### Limitations\n\nThe hardness consequences are conditional on the Unique Games Conjecture and apply to the predicate families satisfying the report’s structural hypotheses. They are not unconditional inapproximability results for every Promise CSP. This is a technical report/preprint; the briefing reflects its primary abstract and does not claim an independent verification of the inequality, reductions, or integrality gaps.",
+      "sources": [
+        {
+          "title": "Multivariate Reverse Hypercontractivity on the Sphere and Robust Hardness of Promise CSPs",
+          "authors": [
+            "Venkatesan Guruswami",
+            "Shilun Li"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-374",
+          "url": "https://eccc.weizmann.ac.il/report/2026/374/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
