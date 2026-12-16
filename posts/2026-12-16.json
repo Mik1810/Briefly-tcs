@@ -1,0 +1,54 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-16",
+  "title": "Walsh–Hadamard rigidity and near-optimal interactive compression",
+  "summary": "Two new cs.CC preprints separate the communication polynomial hierarchy from communication PSPACE and give an almost tight simulation theorem for interactive protocols.",
+  "results": [
+    {
+      "title": "Separating PH^cc from PSPACE^cc via Walsh-Hadamard Rigidity",
+      "summary": "Yang Cao, Haoran Qi, and Hanzhi Wang prove a Walsh–Hadamard rigidity bound that implies IP is outside the two-party communication polynomial hierarchy.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "The paper points to Lean 4 proofs for its results. No separate author AI-use disclosure was found in the inspected arXiv abstract; the work uses a rigidity framework attributed to external OpenAI preprints.",
+      "body": "### Statement\n\nCao, Qi, and Wang prove that inner product modulo two is not in the two-party communication polynomial hierarchy, and therefore that PH^cc is strictly contained in PSPACE^cc. This settles a long-standing separation question in communication complexity, conditional only on the correctness of the paper’s stated supporting machinery.\n\nTheir route is a new Razborov-rigidity lower bound for the Walsh–Hadamard matrix of order N = 2ⁿ. Over every field whose characteristic is not two, changing a constant fraction of the entries is necessary to reduce its rank to at most 2 raised to √n. By Razborov’s connection between matrix rigidity and communication complexity, this establishes the separation.\n\nThe report also gives a quantitative tradeoff: for every fixed α strictly between zero and one, reducing rank to N raised to α requires N raised to 1 + √(1 − α²) − o(1) entry changes. It further studies rank reduction over the field with three elements, obtaining matching-order bounds in a stated parameter range.\n\n### Approach\n\nThe proof derives the rigidity bound from a geometric tensor-price framework for the Walsh–Hadamard matrix. It balances the contribution of a low-rank approximation against the contribution of a sparse error matrix, forcing one of them to be large. The resulting rigidity statement is then fed into the established Razborov criterion for excluding inner product from PH^cc. The paper links a Lean 4 repository for formal proofs.\n\n### Limitations\n\nThe abstract presents a preprint claim, not a peer-reviewed conclusion. Its rigidity framework relies on external OpenAI preprints, whose underlying results were not independently examined for this briefing. The Lean artifact is documented by the paper, but its coverage was not independently checked. No independent proof audit is claimed here.",
+      "sources": [
+        {
+          "title": "Separating PH^cc from PSPACE^cc via Walsh-Hadamard Rigidity",
+          "authors": [
+            "Yang Cao",
+            "Haoran Qi",
+            "Hanzhi Wang"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.21418 [cs.CC]",
+          "url": "https://arxiv.org/abs/2612.21418",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "An Almost Tight Compression for Interactive Communication",
+      "summary": "Minbo Gao, Penghui Yao, and Yifan Zhou give a low-error interactive-compression theorem and an almost tight direct-sum consequence for randomized communication.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found in the inspected arXiv abstract.",
+      "body": "### Statement\n\nGao, Yao, and Zhou study interactive compression: simulating a two-party protocol using communication close to the information it reveals. For a protocol with communication cost C and information cost I, they give a simulation with error at most ε and communication bounded by a constant times (1 + I times log(2 + C divided by (1 + I))) divided by ε.\n\nThis substantially sharpens the tradeoff between communication and information in the general interactive setting. Earlier general bounds included a soft-O of √(CI), as well as an exponential-in-I alternative. The authors’ bound is near-linear in I up to a logarithmic dependence on the ratio between communication and information, and has explicit inverse dependence on the target error.\n\nAs an application, the paper obtains an almost tight direct-sum theorem for randomized communication complexity. If computing one instance of a function takes randomized communication C, then, for sufficiently large k, computing k independent instances needs at least a constant times kC divided by log k communication. A construction of Rao and Sinha shows that, at constant error, both this direct-sum theorem and the compression guarantee are tight up to a log log k factor.\n\n### Approach\n\nThe result connects protocol simulation and direct sum: an efficient compression would let a hypothetical too-cheap k-instance protocol be compressed into an implausibly cheap one-instance protocol. The new simulation procedure is the central technical ingredient; the direct-sum lower bound follows by applying it to many independent copies.\n\n### Limitations\n\n“Almost tight” leaves logarithmic gaps, including the stated log log k lower-bound comparison. The theorem is for two-party interactive communication under the paper’s error model, not an unconditional exact equality between information and communication. This is a preprint; the briefing summarizes the authors’ abstract without independently auditing the compression protocol or direct-sum reduction.",
+      "sources": [
+        {
+          "title": "An Almost Tight Compression for Interactive Communication",
+          "authors": [
+            "Minbo Gao",
+            "Penghui Yao",
+            "Yifan Zhou"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.20520 [cs.CC]",
+          "url": "https://arxiv.org/abs/2612.20520",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
