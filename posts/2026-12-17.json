@@ -1,0 +1,29 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-17",
+  "title": "Deterministic black-box identity testing for bounded depth-4 circuits",
+  "summary": "A new ECCC report gives a deterministic polynomial-time black-box polynomial identity test for a fixed-parameter depth-4 arithmetic-circuit class over characteristic-zero fields.",
+  "results": [
+    {
+      "title": "Deterministic Depth-4 Polynomial Identity Testing I: Logarithmic Differentials and Residues",
+      "summary": "Zeyu Guo gives a deterministic polynomial-time black-box identity test for fixed bounded-top-fan-in, bounded-bottom-degree depth-4 circuits over every characteristic-zero field.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The author discloses that generative AI suggested the proof and also assisted in de-slopping it.",
+      "body": "### Statement\n\nGuo gives a deterministic polynomial-time black-box polynomial identity test for a fixed-parameter class of depth-4 arithmetic circuits over every field of characteristic zero. The circuits have a bounded top sum structure and products of bounded-degree factors; the bound is for every fixed choice of the corresponding top-fan-in and bottom-degree parameters. A black-box identity test determines whether the circuit computes the zero polynomial by evaluating it at explicitly chosen points, without inspecting its internal representation beyond evaluation access.\n\nThe result improves on an earlier quasipolynomial-time black-box algorithm for this circuit setting. Deterministic black-box polynomial identity testing is central in algebraic complexity because it connects to derandomization and to lower-bound programs, but the known bounds can be highly sensitive to circuit depth and structural parameters.\n\n### Approach\n\nThe construction uses faithful maps: a polynomial-size family of affine linear maps from the original variables to a smaller variable space, such that for every input circuit at least one map preserves the transcendence degree of its product terms. Preserving this algebraic dependence structure ensures that the circuit is zero exactly when its transformed version is zero for a suitable member of the family.\n\nThe main new ingredient is a certificate of algebraic independence that survives specialization. In characteristic zero, nonzero rational functions are algebraically independent exactly when their logarithmic differential wedge is nonzero. The paper uses successive residues to construct a valuation whose vectors on the relevant functions are linearly independent. Resolution of singularities reduces the argument to smooth projective varieties. For products of bounded-degree factors, the valuation data have bounded-degree descriptions that remain valid outside a controlled union of hypersurfaces, enabling the affine-specialization family.\n\n### Limitations\n\nThe theorem is restricted to characteristic-zero fields and to the stated fixed-parameter depth-4 circuit class; it is not a general polynomial-time black-box PIT for arbitrary arithmetic circuits. This is a preprint. The account follows the ECCC abstract and does not claim an independent audit of the algebraic-geometric proof, the specialization argument, or the running-time constants.",
+      "sources": [
+        {
+          "title": "Deterministic Depth-4 Polynomial Identity Testing I: Logarithmic Differentials and Residues",
+          "authors": [
+            "Zeyu Guo"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-377",
+          "url": "https://eccc.weizmann.ac.il/report/2026/377/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
