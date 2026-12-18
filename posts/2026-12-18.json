@@ -1,0 +1,30 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-18",
+  "title": "Short non-interactive proofs for time-space computations",
+  "summary": "A new ECCC preprint gives substantially faster non-interactive Merlin–Arthur verification for computations using subpolynomial space, with consequences for exponential-time problems and complexity lower bounds.",
+  "results": [
+    {
+      "title": "Short Non-Interactive Proofs for Time-Space Computations",
+      "summary": "Ryan Williams and Zoe Xi give non-interactive Merlin–Arthur proof systems for time-T, subpolynomial-space computations in which Arthur’s verification and the proof length take T raised to 3/4 plus lower-order factors.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract.",
+      "body": "### Statement\n\nRyan Williams and Zoe Xi give non-interactive Merlin–Arthur proof systems for computations that use time T and space T raised to o(1). Their goal is a doubly efficient proof: Merlin should work close to the cost of the original computation, while Arthur should verify far faster. For every superpolynomial time-constructible T, the report states that every problem computable in time T and space T raised to o(1) has a protocol with message length and verification time T raised to 3/4 plus o(1), perfect completeness, and arbitrarily small soundness error.\n\nThe stated Merlin time is T raised to 49/48 plus o(1). Under the hypothesis that integer matrix multiplication can be done in n raised to 2 plus o(1) time, the prover cost improves to T raised to 1 plus o(1). As an application, every problem solvable in time 2 raised to n and space 2 raised to o(n) receives a non-interactive protocol with 2 raised to (3/4 plus o(1))n resource bounds. The report says this improves on a previously specialized quantified-Boolean-formula MA protocol with exponent 4/5.\n\n### Approach\n\nThe construction is presented as a compression of verification for a time-space computation into a non-interactive proof system with a substantially smaller verifier. The report emphasizes the split between a near-linear-overhead prover and a verifier whose running time has exponent 3/4. Its keywords include subset-sum codes, but the inspected abstract does not explain their precise role; this briefing therefore does not attribute a more detailed mechanism to the proof.\n\n### Consequences and limitations\n\nThe report also derives complexity consequences from the protocol. In particular, it states that problems in MA with linear running time cannot all be solved in time n raised to 2 plus ε and space n raised to ε, for some positive ε, giving what the authors call a quadratic-time barrier. It further states a time-T one-tape Turing-machine simulation in MA using T raised to 12/13 time, with additional conditional faster nondeterministic simulations.\n\nThese are claims of a December 2026 ECCC preprint, not a peer-reviewed publication. The briefing relies on the report page and abstract; it has not audited the proof, checked all parameter regimes, or evaluated the conditional matrix-multiplication assumption.",
+      "sources": [
+        {
+          "title": "Short Non-Interactive Proofs for Time-Space Computations",
+          "authors": [
+            "Ryan Williams",
+            "Zoe Xi"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-378",
+          "url": "https://eccc.weizmann.ac.il/report/2026/378/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
