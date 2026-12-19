@@ -1,0 +1,60 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-19",
+  "title": "New lower bounds for formulas and zero knowledge for distribution properties",
+  "summary": "Two ECCC preprints sharpen central complexity boundaries: an unconditional superlinear lower bound for an explicit Boolean formula model, formally checked in Lean 4, and a characterization of zero knowledge for interactive proofs about distributions.",
+  "results": [
+    {
+      "title": "Superlinear Multiplicative Formula Lower Bounds and Formula-vs-DAG Separations over 𝔽₂ via Affine Degree-Codimension Entropy",
+      "summary": "Arseniy Varlamov proves an unconditional Ω(n√log n) lower bound for an explicit Boolean function in a multiplicative formula model, separating formulas from linear-size DAGs; the report documents a Lean 4 formalization.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract. The page states that all theorems are formally machine-checked in Lean 4.",
+      "body": "### Statement\n\nThis report studies multiplicative formula complexity over the binary field: the number of AND gates in a fan-out-one formula with arbitrary affine leaves and free XOR gates. The author first identifies this measure with the multiplicative gate count of a standard Boolean formula model with XOR gates, and, up to a factor of two, with its total gate and leaf counts.\n\nThe main lower bound is unconditional and applies to an explicit Boolean function. For suitable elementary symmetric polynomials on n variables, the report proves multiplicative formula complexity Ω(n√log n). In contrast, it gives an explicit carry-save full-adder DAG of at most n − 1 AND gates for the same function at logarithmic depth. This establishes an unconditional Ω(√log n) separation between the formula model and DAGs. The report also compares the model with Tal’s U₂-formulas through the inner-product function.\n\n### Approach\n\nThe proof introduces an affine degree-codimension argument called the Pure Binary Entropy Potential. Its stated role is to show that any small multiplicative formula becomes low-degree after restriction to an affine subspace whose codimension is proportional to formula size. The report combines this degree-codimension statement with a mod-2 Pfaffian lower bound for elementary symmetric polynomials. It also states minimax barriers for the technique and extensions to DAGs with bounded sharing or multiple parents.\n\n### Formalization and limitations\n\nThe ECCC page explicitly says that all theorems are machine-checked in Lean 4, using only the listed standard axioms, and links the accompanying code and formalization. This supports marking the result as formalized, but this briefing has not audited the Lean development or the paper’s proof. The result is an ECCC technical report from 18 December 2026, rather than a peer-reviewed conference or journal publication.",
+      "sources": [
+        {
+          "title": "Superlinear Multiplicative Formula Lower Bounds and Formula-vs-DAG Separations over 𝔽₂ via Affine Degree-Codimension Entropy",
+          "authors": [
+            "Arseniy Varlamov"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-380",
+          "url": "https://eccc.weizmann.ac.il/report/2026/380/",
+          "kind": "preprint",
+          "lang": "en"
+        },
+        {
+          "title": "multiplicative-formula-lower-bounds",
+          "authors": [
+            "Arseniy Varlamov"
+          ],
+          "url": "https://github.com/ArseniyVarlamov/multiplicative-formula-lower-bounds",
+          "kind": "web-page",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Zero-Knowledge Interactive Proofs for Distribution Properties",
+      "summary": "Clement Canonne and Yirao Liu show that perfect zero knowledge for distribution-property proofs extends from honest to malicious verifiers under broad conditions, while malicious-verifier zero knowledge can require linearly many samples even when verification uses only constantly many.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected ECCC report page and abstract.",
+      "body": "### Statement\n\nInteractive proofs for distribution properties let a prover who knows a distribution convince a verifier, using relatively few samples, that the distribution has a designated property. This report asks what such a proof reveals about the distribution. It measures zero knowledge by the number of samples a simulator requires to reproduce the verifier’s view, and it treats malicious verifiers rather than only honest ones.\n\nFor properties that hold on an open set of full-support distributions, the authors show that an honest-verifier perfect zero-knowledge prover can be replaced by a sample-based prover. The replacement has only sample access to the distribution, uses no more samples than the simulator, and leaves both the verifier and its view unchanged. The report further gives an exact accounting for perfectly simulating a malicious verifier: the cost is the samples the verifier may draw plus those needed to prove the property from samples.\n\n### Consequences\n\nThe result extends perfect zero knowledge from honest to malicious verifiers in this setting, but it also imposes a lower bound: the honest-verifier simulator must use at least as many samples as a tester. The authors give a sharp separation for uniformity testing. Although an earlier honest-verifier statistical zero-knowledge protocol can verify with constantly many simulator samples that a distribution on N elements is far from uniform, the report shows that both perfect and statistical zero knowledge against malicious verifiers require Θ(N) samples.\n\n### Scope and limitations\n\nThe result concerns distribution-property proof systems and its stated full-support, openness assumptions; it should not be read as a generic equivalence between honest-verifier and malicious-verifier zero knowledge. The separation contrasts with the standard functional setting, where the relevant classes coincide for statistical zero knowledge and a perfect-versus-statistical separation is only known relative to an oracle. This briefing is based on the ECCC abstract and has not audited the proofs or all definitions. The report is a technical preprint, posted on 18 December 2026.",
+      "sources": [
+        {
+          "title": "Zero-Knowledge Interactive Proofs for Distribution Properties",
+          "authors": [
+            "Clement Canonne",
+            "Yirao Liu"
+          ],
+          "year": 2026,
+          "venue": "ECCC TR26-379",
+          "url": "https://eccc.weizmann.ac.il/report/2026/379/",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
