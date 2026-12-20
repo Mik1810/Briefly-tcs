@@ -1,0 +1,108 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-20",
+  "title": "Claimed proofs of the Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich finiteness",
+  "summary": "OpenAI announces two major arithmetic geometry results with reported Lean formalizations. The claims concern arbitrary-rank elliptic curves over the rationals and finiteness of Tate–Shafarevich groups over number fields.",
+  "results": [
+    {
+      "title": "OpenAI claims the Birch and Swinnerton-Dyer rank conjecture over the rationals",
+      "summary": "A December 19 release claims equality of algebraic and analytic ranks for every rational elliptic curve, with an accompanying Lean formalization reported by OpenAI but not independently audited here.",
+      "publication": "announcement",
+      "formalization": "formalized",
+      "aiUse": "OpenAI states that the manuscripts and supporting proof artifacts in its repository were produced by an unnamed internal OpenAI model.",
+      "body": "### Statement\n\nFor an elliptic curve $E/\\mathbb Q$, the weak Birch and Swinnerton-Dyer conjecture asserts\n$$\\operatorname{rank} E(\\mathbb Q)=\\operatorname{ord}_{s=1}L(E,s).$$\nThe December 19 release claims this equality without a restriction on rank. Classical work of Gross–Zagier and Kolyvagin established the rank equality in analytic ranks zero and one; the new claim covers arbitrary rank.\n\nThe announcement explicitly distinguishes this result from the full leading-coefficient formula, which involves the regulator, periods, local Tamagawa factors, torsion and the Tate–Shafarevich group. The general leading-coefficient identity over the rationals is not claimed in this release.\n\n### Formal statement and scope\n\nThe published comparator defines weak BSD by existence of a meromorphic continuation agreeing with the Hasse–Weil series in its half-plane of absolute convergence and equality of its order at one with the integer-module rank of the rational point group. The formalization overview also reports an elliptic Riemann hypothesis used in the rank argument; the extension to higher symmetric powers is outside the stated Lean scope.\n\n### Status\n\nThe repository history, formalization overview and comparator statement were inspected. The manuscript PDF could not be retrieved as text, so the detailed proof mechanism is not assessed. The comparator is a challenge statement containing a placeholder, not itself the solution. OpenAI reports a Lean proof; no independent replay or audit was performed here. This is coverage of a research announcement, not a declaration that the Millennium Prize Problem has been accepted as solved.",
+      "sources": [
+        {
+          "title": "History",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/history.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/lean/docs/386.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "Readme",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/README.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "BSD.lean",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BSD.lean",
+          "kind": "web-page",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI claims finiteness of Tate–Shafarevich groups over number fields",
+      "summary": "The same release claims finiteness for every abelian variety over a number field and reports a Lean formalization, whose correctness has not been independently assessed here.",
+      "publication": "announcement",
+      "formalization": "formalized",
+      "aiUse": "OpenAI states that the manuscripts and supporting proof artifacts in its repository were produced by an unnamed internal OpenAI model.",
+      "body": "### Statement\n\nFor an abelian variety $A$ over a number field $K$, the Tate–Shafarevich group is\n$$\\Sha(A/K)=\\ker\\left(H^1(K,A)\\longrightarrow\\prod_v H^1(K_v,A)\\right).$$\nIt records locally trivial torsors that need not have a global rational point. The December 19 announcement claims that this group is finite for all such varieties, rather than only in special cases. Finiteness is a central ingredient of the refined Birch and Swinnerton-Dyer conjecture.\n\nThe formalization overview additionally reports equality of the primary Selmer corank and the Mordell–Weil rank for each prime. This is consistent with the disappearance of a divisible contribution from the Tate–Shafarevich group when it is finite.\n\n### Formal statement and limitations\n\nThe comparator constructs an abelian variety as a proper geometrically integral group scheme and defines the relevant subgroup of continuous Galois cohomology through restrictions at finite and infinite places. Its target theorem asserts finiteness of that subgroup for every number field and abelian variety. The comparator contains a placeholder and is not the proof artifact itself.\n\nThe repository announcement and formalization scope document were inspected alongside the comparator. The manuscript and proof modules were not audited, so no detailed proof strategy or independent verification is asserted. The result is reported as an announcement with a formalization attributed to OpenAI.",
+      "sources": [
+        {
+          "title": "History",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/history.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/lean/docs/386.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "Readme",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/README.md",
+          "kind": "web-page",
+          "lang": "en"
+        },
+        {
+          "title": "ShaAV.lean",
+          "authors": [
+            "OpenAI"
+          ],
+          "year": 2026,
+          "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ShaAV.lean",
+          "kind": "web-page",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
