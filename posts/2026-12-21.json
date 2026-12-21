@@ -1,0 +1,51 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-21",
+  "title": "Approximate counting for matroids and a four-thirds pancake-sorting bound",
+  "summary": "Two December arXiv preprints give an FPRAS for no-broken-circuit matroid bases, implying approximate counting of graph acyclic orientations, and reduce the pancake-sorting upper bound to (4/3 + o(1))n flips.",
+  "results": [
+    {
+      "title": "An FPRAS for no-broken-circuit bases of matroids",
+      "summary": "Heng Guo and Giorgos Mousa prove a spectral-gap bound for the down-up walk on no-broken-circuit bases of an ordered loopless matroid, yielding an FPRAS for their number and, consequently, for graph acyclic orientations.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract.",
+      "body": "### Statement\n\nGuo and Mousa study the problem of approximately counting no-broken-circuit bases of a matroid. Given an ordering of a loopless matroid’s ground set, these bases form a canonical combinatorial family with connections to characteristic polynomials and graph orientations. The input model is an independence oracle.\n\nTheir main technical statement is that the down-up random walk on the no-broken-circuit bases of an ordered loopless matroid of rank r has spectral gap Ω(r⁻³). The authors then use self-reduction to obtain a fully polynomial randomized approximation scheme, or FPRAS, for the number of such bases. In particular, their result gives an FPRAS for the number of acyclic orientations of a graph.\n\n### Approach\n\nThe approach proceeds through sampling rather than a direct counting recurrence. A spectral-gap lower bound establishes quantitative mixing for a natural Markov chain that moves between bases. This is the ingredient needed to sample sufficiently well from the relevant family. The abstract then invokes self-reduction: approximate sampling of related restricted instances can be converted into approximate counting of the original family.\n\nThe framing is notable because it places a matroid enumeration problem within the modern Markov-chain approach to approximate counting. The claim for graph acyclic orientations follows by applying the matroid result to the appropriate graphical structure.\n\n### Assumptions and limitations\n\nThe stated guarantee is for ordered loopless matroids presented through an independence oracle; it is not an assertion that every representation model gives the same computational access or cost. The result is randomized and approximate, as indicated by FPRAS, rather than an exact counting algorithm. The arXiv record lists the work as a 25-page preprint submitted on 17 December 2026. This briefing is based on that primary record and its abstract; it has not audited the proof of the spectral-gap estimate, the mixing-time conversion, or the self-reduction.",
+      "sources": [
+        {
+          "title": "An FPRAS for no-broken-circuit bases of matroids",
+          "authors": [
+            "Heng Guo",
+            "Giorgos Mousa"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.28979",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "A Four-Thirds Upper Bound for Pancake Sorting",
+      "summary": "Chaoyang Qin, Xiaoming Sun, and Chengu Wang show that every n-pancake stack can be sorted using (4/3 + o(1))n prefix reversals, improving the leading coefficients of the previously published and recent preprint bounds.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract.",
+      "body": "### Statement\n\nPancake sorting asks for the number of prefix reversals needed to sort a stack of n distinct pancakes. A move reverses the top k pancakes for a chosen k. Qin, Sun, and Wang prove that every stack can be sorted using (4/3 + o(1))n flips.\n\nThe claimed leading constant improves on 18/11 in the published bound of Chitturi and collaborators, and on 8/5 in a recent preprint by Amano. The result is an upper bound for the worst case: it guarantees a sorting sequence of the stated length for every initial permutation, rather than merely for typical inputs.\n\n### Approach\n\nThe authors use a meet-in-the-middle construction. They build an intermediate stack reachable at low cost both from the given stack and from the sorted target. On each side, the construction preserves one adjacent pair from every three pancakes. This leaves roughly 4n/3 pairs to resolve.\n\nThe remaining work is organized by precomputing how the resulting segments should be assembled. Flips are then executed in repeated batches. According to the abstract, the batching overhead is only o(n), so it does not change the leading 4/3 coefficient. This separates the constant-factor improvement from lower-order bookkeeping costs.\n\n### Scope and limitations\n\nThe paper establishes an asymptotic upper bound, not an exact formula for the pancake-sorting diameter and not a matching lower bound. The o(1) term means that the stated coefficient describes large n; the abstract alone does not provide practical thresholds or an implementation analysis. The work is an arXiv preprint submitted on 17 December 2026, with categories in discrete mathematics, algorithms, and combinatorics. This briefing relies on the primary arXiv abstract and has not audited the construction, its precomputation requirements, or the proof that all overhead is lower order.",
+      "sources": [
+        {
+          "title": "A Four-Thirds Upper Bound for Pancake Sorting",
+          "authors": [
+            "Chaoyang Qin",
+            "Xiaoming Sun",
+            "Chengu Wang"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.29200",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
