@@ -1,0 +1,49 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-22",
+  "title": "Arithmetic circuit lower bounds and near-linear distributed vertex cover",
+  "summary": "Two recent arXiv preprints give a superpolynomial lower-bound regime for general arithmetic circuits computing Nisan–Wigderson polynomials and a deterministic near-linear-round approximation scheme for minimum vertex cover in Congest.",
+  "results": [
+    {
+      "title": "General Arithmetic Circuit Lower Bounds for the Nisan-Wigderson Polynomial",
+      "summary": "Zetong Zhu and Jiankang Ren establish lower bounds for general fan-in-two arithmetic circuits computing Nisan–Wigderson polynomials, including superpolynomial regimes; the arXiv record includes Lean 4 sources and verification records.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract. The record documents Lean 4 sources, scripts, and verification records as ancillary files.",
+      "body": "### Statement\n\nZetong Zhu and Jiankang Ren prove lower bounds for general fan-in-two arithmetic circuits computing the Nisan–Wigderson polynomial. Their setting permits free affine inputs and works over every field. For a prime power q and even degree d tending to infinity, subject to d√log d being asymptotically smaller than log q, the stated lower bound is q raised to (1/2 minus o(1))√d gates.\n\nThe paper also gives a q raised to Ω(√d) lower bound under the weaker condition that d√log d is at most a constant multiple of log q. In a further parameter regime, it is superpolynomial in the natural quantity d q. For exact computation and the full Zariski closure, the authors state a superpolynomial lower bound for every growing even degree. The results extend beyond the usual unweighted construction to arbitrary nonzero weights on word sets with a unique-completion property.\n\n### Approach\n\nThe reported proof combines an entropy lower bound for Euclidean tensor prices on arbitrary weighted supports with a secret-sharing construction based on Gaussian medians. A three-part circuit decomposition produces the leading constant 1/2 in the first lower bound. The authors then use a decomposition into many disjoint sets of blocks to reach the smaller-alphabet, superpolynomial regime.\n\nThe statement also explicitly survives a projection onto coefficients of monomials that select exactly one variable from each block, followed by taking Zariski closure. This is part of why the result speaks to general arithmetic circuits rather than a narrowly restricted computational model.\n\n### Formalization and limits\n\nThe arXiv record includes Lean 4 sources, scripts, and verification records as ancillary material, which is sufficient evidence that a proof-assistant formalization is documented. This briefing has not inspected those files, so it does not claim that every theorem or parameter translation has been checked here. The work is a preprint, first submitted on 18 December and revised on 21 December 2026; it is not presented as a peer-reviewed publication.",
+      "sources": [
+        {
+          "title": "General Arithmetic Circuit Lower Bounds for the Nisan-Wigderson Polynomial",
+          "authors": [
+            "Zetong Zhu",
+            "Jiankang Ren"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.29936",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "A near-linear (1+ε)-approximation for MVC in Congest",
+      "summary": "Keren Censor-Hillel gives a deterministic (1+ε)-approximation for minimum vertex cover in the Congest model in O(n log n / ε) rounds, breaking the previously unresolved near-quadratic barrier for every fixed approximation factor below 2.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract.",
+      "body": "### Statement\n\nThis preprint gives a deterministic distributed approximation algorithm for minimum vertex cover in the Congest model. The algorithm returns a (1+ε)-approximation in O(n log n / ε) communication rounds, where n is the number of vertices.\n\nThe result addresses a gap between exact and coarse approximations. Exact minimum vertex cover in Congest requires a near-quadratic number of rounds, according to the lower bound cited by the paper. At the other end, fast 2-approximation algorithms were already known. Before this work, it was unclear whether obtaining any fixed approximation ratio strictly smaller than 2 also required near-quadratic round complexity. The stated algorithm goes below that barrier for every constant factor between 1 and 2, and in fact approaches the optimum as ε decreases.\n\n### Approach\n\nThe inspected abstract gives the guarantee but not a detailed proof outline. It identifies the central achievement as combining a deterministic near-linear-round distributed procedure with an approximation ratio arbitrarily close to one. Because the abstract does not describe the decomposition, communication primitive, or rounding routine used internally, this briefing deliberately does not infer a specific mechanism.\n\nThe important algorithmic comparison is therefore parameterized: for a requested error ε, the round bound grows proportionally to 1/ε and only near-linearly in n. This distinguishes the claimed result from a constant-round or local algorithm, and from an exact distributed solution.\n\n### Assumptions and limitations\n\nThe guarantee is for the Congest model, whose limited per-edge bandwidth is essential to interpreting round complexity. It concerns approximation, not exact minimum vertex cover. The asymptotic O notation may hide additional constants, and the abstract does not state lower bounds proving the new dependence on n or ε optimal. This briefing is based on the arXiv record and abstract for the preprint submitted on 18 December 2026; it has not audited the proof or implementation details.",
+      "sources": [
+        {
+          "title": "A near-linear (1+ε)-approximation for MVC in Congest",
+          "authors": [
+            "Keren Censor-Hillel"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.31242",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
