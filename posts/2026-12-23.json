@@ -1,0 +1,51 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-23",
+  "title": "Ordinal spanning trees and sampling random k-SAT",
+  "summary": "Two recent arXiv preprints obtain constant distortion for minimum spanning trees from ordinal preferences alone and a near-quadratic-time approximate sampler for random k-SAT below the reconstruction threshold.",
+  "results": [
+    {
+      "title": "Constant Distortion for Ordinal Minimum Spanning Trees",
+      "summary": "Mohammad Hajiaghayi and Mohammad Mahdavi prove that ordinal Kruskal has distortion at most 5.633 in every finite metric space, improving a logarithmic-logarithmic bound, and give sharper and lower bounds for several ordinal MST settings.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract.",
+      "body": "### Statement\n\nIn ordinal optimization, an algorithm sees only each point’s ranking of the other points by distance, not the numerical distances themselves. Hajiaghayi and Mahdavi ask how closely a minimum spanning tree can be approximated from this information alone. They analyze ordinal Kruskal: a version of Kruskal’s algorithm that processes edges in any order consistent with strict comparisons between edges incident to the same point.\n\nTheir main guarantee is a universal distortion bound of 5.633 for every order allowed by this rule in every finite metric space. This improves the previously known O(log log n) guarantee. The paper also obtains factor three in the Euclidean plane and in planar networks when all vertices provide rankings.\n\nThe work complements these upper bounds with limitations. Under a fixed priority order chosen before the rankings are seen, ordinal Kruskal has worst-case distortion at least 118/55, which is greater than two. The authors also prove a 4/3 lower bound for all randomized ordinal MST algorithms and match that bound on metrics whose aspect ratio is at most two. Further upper and lower bounds are given for ordinal metric Steiner tree.\n\n### Approach\n\nThe core structural restriction is local consistency with ordinal comparisons: an edge may only be ordered relative to another incident edge when the ranking determines that comparison. The paper studies every total edge order compatible with these constraints, rather than relying on one specially engineered tie-breaking scheme. This makes the 5.633 statement robust across all admissible ordinal-Kruskal executions.\n\n### Scope and limitations\n\nThe approximation is measured against the true metric MST even though distances are unavailable to the algorithm. It therefore depends on the metric-space assumption and should not be read as a result for arbitrary preference profiles. The constant bound is an approximation guarantee, not exact recovery of the MST. This briefing relies on the arXiv abstract of the 18 December 2026 preprint; it has not audited the proof of the constant, the planar refinement, or the matching lower-bound constructions.",
+      "sources": [
+        {
+          "title": "Constant Distortion for Ordinal Minimum Spanning Trees",
+          "authors": [
+            "Mohammad Hajiaghayi",
+            "Mohammad Mahdavi"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.31472",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Sampling solutions of random k-SAT up to the reconstruction threshold",
+      "summary": "Andreas Galanis, Daniel Štefankovič, and Xusheng Zhang give a simulated-annealing algorithm that approximately samples uniform satisfying assignments of random k-CNF formulas below the reconstruction threshold in n² polylogarithmic time for fixed large k.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract.",
+      "body": "### Statement\n\nGalanis, Štefankovič, and Zhang study approximate uniform sampling from the satisfying assignments of a random k-CNF formula. For every sufficiently large fixed k and every fixed clause density below the onset of reconstruction, they give a simulated-annealing algorithm that succeeds with high probability over the random formula.\n\nThe stated running time is n² times a factor polylogarithmic in n, with constants that may depend on k. The output distribution has total-variation error n raised to minus omega of one, meaning that the error vanishes faster than any inverse polynomial. Thus the algorithm approximately samples rather than merely finds one satisfying assignment, and it does so in a density regime extending up to the reconstruction threshold.\n\n### Approach\n\nThe algorithm inserts clauses in batches. Within each batch, it gradually raises the penalty for violating clauses while carrying out one local update at each annealing step. The proof analyzes this staged process with two ingredients described in the abstract: a covariance inequality for the energy contributed by an individual batch, and estimates on the distribution of boundary spins in the original random formula.\n\nThis setup controls how the local updates behave as new constraints are introduced, rather than attempting to sample directly from the final formula all at once. The result is a randomized approximate-sampling guarantee over the random-formula distribution.\n\n### Assumptions and limitations\n\nThe guarantee is for random k-CNF formulas, for sufficiently large fixed k, and for fixed densities below reconstruction; it is not a worst-case k-SAT sampler. The success statement is high probability over the formula and the accuracy is in total variation. The abstract does not provide constants in the density threshold or polylogarithmic exponent, so this briefing does not infer them. This is a preprint submitted on 21 December 2026, and the briefing has not audited the covariance argument, boundary-spin estimates, or the annealing analysis.",
+      "sources": [
+        {
+          "title": "Sampling solutions of random k-SAT up to the reconstruction threshold",
+          "authors": [
+            "Andreas Galanis",
+            "Daniel Štefankovič",
+            "Xusheng Zhang"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.35227",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
