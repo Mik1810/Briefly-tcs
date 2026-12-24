@@ -1,0 +1,48 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-24",
+  "title": "Dynamic range-parity lower bounds and an improved thrackle bound",
+  "summary": "Two new arXiv preprints give a tight cell-probe lower bound for dynamic two-dimensional range parity and a computer-assisted 6n/5 upper bound for graphs drawable as thrackles.",
+  "results": [
+    {
+      "title": "A Tight Cell-Probe Lower Bound for Dynamic 2D Range Parity",
+      "summary": "Young Kun Ko proves that dynamic two-dimensional range parity needs expected query time Ω((log n / log log n)²) in the cell-probe model under polylogarithmic update time, matching known upper bounds; the paper documents a Lean 4 formalization.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract. The record links a Lean 4 formalization.",
+      "body": "### Statement\n\nDynamic two-dimensional range parity maintains a set of points in the grid [n]² under insertions. A query asks whether an axis-parallel rectangle contains an odd number of maintained points. Ko proves that every zero-error randomized data structure with word size Θ(log n) and polylogarithmic amortized insertion time requires expected query time Ω((log n / log log n)²) in the cell-probe model.\n\nThe paper states that this lower bound is tight. It matches the known upper bound for counting and closes the gap for parity, where the answer is only one bit. Before this work, the best lower bound for the parity version was a soft-Ω(log^(3/2) n) result due to Larsen, Weinstein, and Yu. The author also states that the same lower bound transfers to rectangle stabbing parity, range selection, and range median.\n\n### Approach\n\nThe main lower bound is obtained through dynamic path parity on butterfly graphs, a variant of a problem studied previously in the cell-probe literature. The paper reduces this graph-based dynamic problem to the geometric range-parity problem. This allows information-theoretic restrictions on memory probes in the butterfly setting to impose a query-time lower bound for rectangles.\n\nThe significance of the result is that it shows a single-bit parity query is not substantially easier than weighted range counting under the stated dynamic assumptions. The abstract identifies this as resolving Problem 4 in Thorup’s obituary of Mihai Pătraşcu.\n\n### Formalization and limitations\n\nThe arXiv record explicitly links a Lean 4 formalization, so the result is marked as formalized. This briefing has not inspected that development and does not claim to know its scope or to have audited its proofs. The theorem is conditional on the cell-probe model, zero error, logarithmic word size, and polylogarithmic amortized insertion time; it does not automatically prescribe a lower bound in every computational model or update regime. The work is a preliminary preprint submitted on 23 December 2026.",
+      "sources": [
+        {
+          "title": "A Tight Cell-Probe Lower Bound for Dynamic 2D Range Parity",
+          "authors": [
+            "Young Kun Ko"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.39761",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Conway's thrackle conjecture: an upper bound of 6n/5",
+      "summary": "Ivan Filković proves with computer assistance that every thrackleable graph with n at least 6 vertices has at most floor(6(n − 1)/5) edges, improving the leading coefficient to 6/5; the computer-checked portion has partial Lean 4 formalization.",
+      "publication": "preprint",
+      "formalization": "formalized",
+      "aiUse": "No AI-use disclosure was found on the inspected arXiv record and abstract. The paper documents partial Lean 4 formalization of the soundness of the streaming LRAT checker and encoder.",
+      "body": "### Statement\n\nA thrackle is a plane drawing of a graph in which every two edges meet exactly once, either at a shared endpoint or at a proper crossing. Conway conjectured that every graph admitting such a drawing has at most as many edges as vertices. Filković proves a weaker but improved universal upper bound: a thrackleable graph with n at least 6 vertices has at most floor(6(n − 1)/5) edges.\n\nFor bipartite thrackleable graphs with n at least 12 vertices, the paper gives the slightly stronger floor(6(n − 2)/5) bound. The leading coefficient 6/5 improves the recently reported 29/24 coefficient. The paper says that 6/5 is best possible for the face inequalities used in its proof, though it does not settle Conway’s conjectured coefficient one.\n\n### Approach\n\nThe proof begins with a computer-assisted exclusion: two even cycles that share one vertex cannot be thrackled when their total length is at most 22. This rules out specific figure-eight graphs on 17, 19, and 21 vertices beyond an earlier verification through 16 vertices. Necessary crossing-pattern conditions are encoded as Boolean formulas and refuted using LRAT certificates checked by a streaming verifier.\n\nThe remaining graph-theoretic argument uses Woodall’s path-doubling method to constrain short faces in a parity embedding. A face-only discharging argument then yields the stated edge bounds. This separates the finite computer verification from the general discharging step.\n\n### Formalization and limitations\n\nThe paper documents partial Lean 4 formalization: the soundness of the streaming LRAT checker and of the encoder are formalized, while the certificate checks run as compiled code. That supports the formalized label but is not a claim that the entire theorem has been formalized. The result is computer-assisted and is a 23 December 2026 preprint. This briefing has not audited the SAT encodings, certificates, Lean development, or discharging proof.",
+      "sources": [
+        {
+          "title": "Conway's thrackle conjecture: an upper bound of 6n/5",
+          "authors": [
+            "Ivan Filković"
+          ],
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2612.39642",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
