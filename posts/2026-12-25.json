@@ -1,0 +1,79 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-25",
+  "title": "Polynomial-time diameter-two colouring and two integrality-gap breakthroughs",
+  "summary": "Three arXiv preprints announced on December 25 report a polynomial-time algorithm for diameter-two list 3-colouring, an approximation below 4/3 for correlation clustering, and a strict improvement over two for the Steiner forest bidirected cut integrality gap.",
+  "results": [
+    {
+      "title": "A polynomial-time algorithm for 3-Colouring on graphs of diameter 2",
+      "summary": "List 3-Colouring on graphs of diameter at most two is shown to be in P, completing the diameter-based complexity dichotomy.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The authors report that Astra 6.2 found an initial proof on November 19, 2026, and Astra 6.3 helped develop it and draft the paper; they report checking the proof themselves.",
+      "body": "### Result\n\nFor a finite simple undirected graph of diameter at most two, with arbitrary vertex lists contained in a common three-colour palette, the authors give a deterministic polynomial-time feasibility algorithm. This resolves the remaining case between trivial diameter-one instances and NP-completeness at diameter three. Earlier algorithms had reached quasipolynomial time, following subexponential algorithms for the problem.\n\n### Technique\n\nThe algorithm builds a collection of nonextendible partial colourings, one for each vertex subset of a fixed size $s=5184$. With these constraints available, the Sauer–Shelah lemma bounds the number of relevant binary assignments after fixing the colours of an edge. A 2-SAT test completes the decision procedure.\n\nTo obtain each constraint, the authors exploit common neighbours and propagation of two-colour restrictions to force equality classes. Either the prescribed assignment is impossible or the classes can be contracted into an equivalent list-colouring instance with at most $\\sqrt n$ vertices. The resulting recurrence has the form $T(n)\\le n^C T(\\lfloor\\sqrt n\\rfloor)$ for a fixed constant $C$, yielding polynomial time because the exponents sum geometrically.\n\n### Status\n\nThe exponent is very large; a practical polynomial-time algorithm remains an open direction. The introduction, theorem, recursive analysis and acknowledgements of version 1 were inspected, not independently audited.",
+      "sources": [
+        {
+          "title": "A polynomial-time algorithm for 3-Colouring on graphs of diameter 2",
+          "authors": [
+            "Steven Chaplick",
+            "Alfie M. Davies",
+            "Jiří Fiala",
+            "Daniel Paulusma",
+            "David C. Kutner",
+            "David Mestel",
+            "Paweł Rzążewski"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.40639 [cs.CC]",
+          "url": "https://arxiv.org/html/2612.40639v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "Correlation Clustering Beyond the Integrality Gap of the Cluster LP",
+      "summary": "The authors establish a cluster LP gap of exactly 4/3 and report a randomized approximation ratio of 4/3 − 10⁻⁶³ using an additional semidefinite relaxation.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The authors disclose extensive use of ChatGPT Astra 6.2 and 6.3 for algorithm and proof development and writing; Sina Azizeddin proposed combining the rounding phases.",
+      "body": "### Result\n\nIn unweighted complete-graph correlation clustering, each pair has a positive or negative label. The objective penalizes separated positive pairs and co-clustered negative pairs. The authors establish that the cluster LP has integrality gap exactly $4/3$, matching the lower bound of Cao et al. (STOC 2024). Their new approximation guarantee is $4/3-10^{-63}$. The manuscript cites a 1.387-approximation preprint from 2026 as relevant recent progress.\n\n### Technique\n\nInstead of selecting between two independently rounded solutions, the algorithm executes cluster rounding for a random duration before switching to pivot rounding. Local changes to the remaining fractional solution and a triangle-based charging argument control the expected objective. The analysis isolates the near-extremal regime, dominated by positive edges with fractional separation close to one half.\n\nA separate semidefinite relaxation, called the sign SDP, addresses this regime. Its rounding uses geometric information about sign vectors and a subsequent pivot procedure. Combining the guarantees yields a strict improvement beyond the cluster LP barrier.\n\n### Status\n\nThe improvement is primarily theoretical. The manuscript explicitly relies on computer-assisted checks of local inequalities and supplies verification code. Its disclosure, technical structure and acknowledgements were inspected; the numerical certificates and full proof were not independently audited.",
+      "sources": [
+        {
+          "title": "Correlation Clustering Beyond the Integrality Gap of the Cluster LP",
+          "authors": [
+            "Sina Azizeddin",
+            "Evangelos Kipouridis"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.40007 [cs.DS]",
+          "url": "https://arxiv.org/html/2612.40007v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    },
+    {
+      "title": "The integrality gap of the bidirected cut relaxation for Steiner forest is less than two",
+      "summary": "A uniform upper bound of 2 − 10⁻⁸⁰ is established for the root-assignment bidirected cut relaxation of Steiner forest.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The authors state that they collaborated with ChatGPT 6.3 Astra and take responsibility for the manuscript.",
+      "body": "### Result\n\nGiven a finite undirected graph with nonnegative costs and feasible connectivity demands specified by pairs, let $B$ be the optimum of the root-assignment bidirected cut relaxation. The paper establishes $\\mathrm{OPT}\\le (2-10^{-80})B$ for every demand-pair representation. This answers a question of Byrka, Grandoni and Traub, whose earlier work gave a gap lower bound of $3/2$. Previous approximation algorithms below two do not by themselves imply such a bound relative to this relaxation.\n\n### Technique\n\nThe argument normalizes the fractional objective and follows the growth of components separating outstanding demands. It defines a quantity from the time integral of the maximum pending demand assignment at each root. The cut constraints bound this quantity from above. A stability argument shows that instances with integer cost near twice the fractional cost must nearly saturate that bound.\n\nThe stability proof handles capacity reuse through path replacement and matches path copies at actual graph vertices. A complementary rounding argument uses rooted arborescence packings to exploit high assignment levels and obtain cheaper connections. The two estimates together exclude a gap arbitrarily close to two, without requiring half-integrality.\n\n### Status\n\nThis is an existential integrality-gap theorem, not a new polynomial-time approximation algorithm: the authors explicitly do not supply efficient implementations for all steps. The theorem, related work, proof overview and AI disclosure were inspected, but the technical lemmas were not independently audited.",
+      "sources": [
+        {
+          "title": "The integrality gap of the bidirected cut relaxation for Steiner forest is less than two",
+          "authors": [
+            "Guanhao Lu",
+            "Kun An"
+          ],
+          "year": 2026,
+          "venue": "arXiv:2612.40262 [cs.DS]",
+          "url": "https://arxiv.org/html/2612.40262v1",
+          "kind": "preprint",
+          "lang": "en"
+        }
+      ]
+    }
+  ]
+}
