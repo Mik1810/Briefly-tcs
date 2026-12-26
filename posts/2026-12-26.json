@@ -1,0 +1,47 @@
+{
+  "format": "briefly-post/2",
+  "date": "2026-12-26",
+  "title": "Linear-Time Cut Structures and Sharper Median-Selection Bounds",
+  "summary": "Two new preprints give deterministic advances in weighted graph cuts and comparison-based selection: linear-time representations for near-minimum cuts, and improved asymptotic upper and lower bounds for finding a median.",
+  "results": [
+    {
+      "title": "Near-Minimum Cuts and Minimum Cuts in Weighted Graphs: Structure and Deterministic Linear-Time Algorithms",
+      "summary": "Mu-Xia Sun gives deterministic linear-time algorithms for global minimum cuts, minimum 2-respecting cuts, and partitions induced by near-minimum cuts in weighted undirected graphs.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The arXiv metadata inspected contains no author disclosure about AI use.",
+      "body": "**Statement.** For a weighted undirected graph, the paper gives deterministic linear-time algorithms for several cut problems: finding a global minimum cut and representing all global minimum cuts by a labelled cactus; finding and representing all optimal cuts that cross at most two edges of a supplied tree; and computing partitions induced by near-minimum cuts. The representations also support constant-time separation queries for a pair of vertices, after preprocessing.\n\n**Assumptions and model.** The graph is weighted and undirected. For real weights, the stated bound assumes constant-time addition, subtraction, and comparison. For binary-integer or aligned fixed-point weights, the bound is linear in the number of input words. The 2-respecting result is relative to a given tree, so it is not a claim about arbitrary cuts without that constraint.\n\n**Approach.** The work extends the circular-order viewpoint behind cactus representations of minimum cuts. While one circular order need not describe cuts merely close to optimum, the paper shows that four circular orders suffice for near-minimum cuts, arranged so related cut families share an order. This structural device preserves cuts that could disappear under contraction. It is then used to build a constant number of labelled cacti for the relevant optimal families and to construct the two stated partitions.\n\n**Limitations.** These are preprint claims, and this briefing has not audited their proofs or implementations. The guarantees concern weighted undirected graphs and the specified computational models; they should not be read as a general linear-time result for cut problems outside those settings.",
+      "sources": [
+        {
+          "title": "Near-Minimum Cuts and Minimum Cuts in Weighted Graphs: Structure and Deterministic Linear-Time Algorithms",
+          "authors": [
+            "Mu-Xia Sun"
+          ],
+          "url": "https://arxiv.org/abs/2612.41440",
+          "kind": "preprint",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "title": "Improved Worst-Case Comparison Bounds for Deterministic Median Selection",
+      "summary": "Chaoyang Qin and Xiaoming Sun improve the asymptotic comparison bounds for deterministic median selection, proving a lower bound above 2.32n and an upper bound of 2.87520n plus a constant term.",
+      "publication": "preprint",
+      "formalization": "not-stated",
+      "aiUse": "The arXiv metadata inspected contains no author disclosure about AI use; it does describe accompanying scripts that certify finite integer and rational inequalities.",
+      "body": "**Statement.** For sufficiently large odd n, the authors prove that the minimum worst-case number of comparisons needed by a deterministic comparison-based median algorithm exceeds 2.32n. They also give an upper bound of 2.87520n plus an additive constant, with that upper bound stated for every odd n. The results transfer to partitioning an even number of distinct keys into two equal halves, and the upper-bound construction applies to selection of an arbitrary prescribed rank.\n\n**Assumptions.** The setting is deterministic comparison-based selection on distinct keys. The constants are asymptotic where noted, so they do not by themselves specify an exact optimal comparison count for each finite input size.\n\n**Approach.** For the lower bound, the paper optimizes a penalized entropy quantity over log-supermodular distributions on monotone binary labelings of a partial order. Its trial inequality is designed to control both active comparisons and the activation of small pending trees. For the upper bound, the authors introduce an asymptotic single-center stage value, derive an additive supporting functional, and prove a recursive savings inequality that retains forests of representatives. They report that finite-case reductions are certified by accompanying scripts using exact integer and rational inequalities.\n\n**Limitations.** This is a preprint, not a proof audit. The scripts described in the metadata are not a proof-assistant formalization, and the authors explicitly list complete Lean verification as future work. The bounds apply to the stated comparison model, rather than to running time under a richer machine model.",
+      "sources": [
+        {
+          "title": "Improved Worst-Case Comparison Bounds for Deterministic Median Selection",
+          "authors": [
+            "Chaoyang Qin",
+            "Xiaoming Sun"
+          ],
+          "url": "https://arxiv.org/abs/2612.41261",
+          "kind": "preprint",
+          "year": 2026
+        }
+      ]
+    }
+  ]
+}
